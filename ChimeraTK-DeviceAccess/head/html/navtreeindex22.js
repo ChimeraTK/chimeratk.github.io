@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"dir_b35ccfff742bbee9ac938f970bb4baeb.html":[24,0,5],
 "dir_b4571562bd481b666bda134c30b2f985.html":[24,0,1,0],
 "dir_b4ff8cd8a09a0134aebae5a91c094a9e.html":[24,0,0,4,0],
 "dir_b50a6dbe8d7095b6a989f0638a7f2ff6.html":[24,0,0,2,0],
@@ -120,8 +121,8 @@ var NAVTREEINDEX22 =
 "globals_b.html":[24,1,0,1],
 "globals_c.html":[24,1,0,2],
 "globals_d.html":[24,1,0,3],
-"globals_defs.html":[24,1,5],
 "globals_defs.html":[24,1,5,0],
+"globals_defs.html":[24,1,5],
 "globals_defs_b.html":[24,1,5,1],
 "globals_defs_c.html":[24,1,5,2],
 "globals_defs_d.html":[24,1,5,3],
@@ -145,8 +146,8 @@ var NAVTREEINDEX22 =
 "globals_e.html":[24,1,0,4],
 "globals_enum.html":[24,1,4],
 "globals_f.html":[24,1,0,5],
-"globals_func.html":[24,1,1],
 "globals_func.html":[24,1,1,0],
+"globals_func.html":[24,1,1],
 "globals_func_b.html":[24,1,1,1],
 "globals_func_c.html":[24,1,1,2],
 "globals_func_d.html":[24,1,1,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "lmap.html#map":[9,1],
 "lmap.html#plugins":[9,2],
 "lmap.html#plugins_reference_bit_range":[9,2,7],
-"lmap.html#plugins_reference_fanout":[9,2,12],
-"lmap.html#plugins_reference_force_polling_read":[9,2,3]
+"lmap.html#plugins_reference_fanout":[9,2,12]
 };

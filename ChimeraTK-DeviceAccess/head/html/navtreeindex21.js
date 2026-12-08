@@ -1,5 +1,6 @@
 var NAVTREEINDEX21 =
 {
+"class_decorator_test_accessor.html#afa6ec86001c413553bdd571d079d0982":[23,0,50,3],
 "class_device_info_map_test.html":[23,0,60],
 "class_device_info_map_test.html#a15aec0d82281df2751cdb02ad0df8f28":[23,0,60,6],
 "class_device_info_map_test.html#a245771223a7935313e03ef4107436bf7":[23,0,60,3],
@@ -190,8 +191,8 @@ var NAVTREEINDEX21 =
 "concept_chimera_t_k_1_1numeric_1_1_integral.html":[21,0,1,4,1],
 "concept_chimera_t_k_1_1raw__type.html":[21,0,1,162],
 "concept_chimera_t_k_1_1raw__type.html":[22,0,3],
-"concept_chimera_t_k_1_1user__type.html":[21,0,1,161],
 "concept_chimera_t_k_1_1user__type.html":[22,0,2],
+"concept_chimera_t_k_1_1user__type.html":[21,0,1,161],
 "concepts.html":[22],
 "custom_backends.html":[3],
 "custom_backends.html#backend_packaging_scheme":[3,1,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "dir_979fbc36cc4db5acf31f61569dda1d62.html":[24,0,0,0,0],
 "dir_a1894c4bc820ebd662d571820368c9ad.html":[24,0,0,1,0],
 "dir_a2175ecd7d8abea588fe9b858ef53f1c.html":[24,0,9],
-"dir_aacaa7b6ceed047c376d931ee8585d77.html":[24,0,0,4,1],
-"dir_b35ccfff742bbee9ac938f970bb4baeb.html":[24,0,5]
+"dir_aacaa7b6ceed047c376d931ee8585d77.html":[24,0,0,4,1]
 };

@@ -93,10 +93,10 @@ $(document).ready(function(){initNavTree('md_doc_2change-requests_2_c_r-020-regi
   <div class="headertitle"><div class="title">CR-020: Register-name references in triggeredByInterrupt</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md57"></a> Synopsis: A register may state its interrupt id as the name of another interrupt register instead of a numeric id array. The referring register takes the resolved id of that register, declared explicitly or derived implicitly.</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md67"></a> Synopsis: A register may state its interrupt id as the name of another interrupt register instead of a numeric id array. The referring register takes the resolved id of that register, declared explicitly or derived implicitly.</p>
 <p>Depends on: CR-019</p>
 <p>Status: DONE</p>
-<h1><a class="anchor" id="autotoc_md58"></a>
+<h1><a class="anchor" id="autotoc_md68"></a>
 Requirements</h1>
 <p>Aspect: interrupt ids referred to by register name.</p>
 <ul>
@@ -125,9 +125,9 @@ Requirements</h1>
 <li>Only the JSON (<code>*.jmap</code>) parser accepts a register-name reference; the <code>*.mapp</code> parser keeps numeric ids and its behaviour is unchanged.</li>
 <li>Hidden registers are out of scope: a map file cannot declare one, and no rule of this change applies to them. It is an accepted limitation that <code>triggeredByInterrupt</code> on a hidden register which names another register is not resolved by the parser.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md59"></a>
+<h1><a class="anchor" id="autotoc_md69"></a>
 Specifications</h1>
-<h2><a class="anchor" id="autotoc_md60"></a>
+<h2><a class="anchor" id="autotoc_md70"></a>
 doc/jmapFormat.dox (modified)</h2>
 <ul>
 <li>The <code>jmap_interrupts</code> section states that <code>triggeredByInterrupt</code> may name another interrupt register instead of giving the numeric id array.</li>
@@ -136,13 +136,13 @@ doc/jmapFormat.dox (modified)</h2>
 <li>It states that the target must be an interrupt register.</li>
 <li>It states that a name which does not exist, or which does not name an interrupt register, is an error while parsing the map file.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md61"></a>
+<h2><a class="anchor" id="autotoc_md71"></a>
 schemas/jmap.schema.json (modified)</h2>
 <ul>
 <li><code>triggeredByInterrupt</code> accepts a non-empty string beside the non-empty numeric array.</li>
 <li>The <code>interruptHandler</code> conditional for a chained interrupt is restricted to <code>type: array</code>. Without this, <code>minItems</code> is ignored for a string and every string reference would demand a handler entry; the target's own numeric chain already triggers the requirement where one is needed.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md62"></a>
+<h2><a class="anchor" id="autotoc_md72"></a>
 NumericAddressedRegisterInfo (modified)</h2>
 <p>Location: <a class="el" href="_numeric_addressed_register_catalogue_8h.html">include/NumericAddressedRegisterCatalogue.h</a> (modified), <a class="el" href="_numeric_addressed_register_catalogue_8cc.html">src/NumericAddressedRegisterCatalogue.cc</a> (modified)</p>
 <ul>
@@ -176,7 +176,7 @@ NumericAddressedRegisterInfo (modified)</h2>
 <li>The member is public and the header installed, so the type change breaks source and binary compatibility for readers, in tree and downstream.</li>
 <li>In tree the JSON parser, the interrupt distributors and the tests are updated; downstream code migrates to <code>numericInterruptId()</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md63"></a>
+<h2><a class="anchor" id="autotoc_md73"></a>
 NumericAddressedRegisterCatalogue (modified)</h2>
 <p>Location: <a class="el" href="_numeric_addressed_register_catalogue_8h.html">include/NumericAddressedRegisterCatalogue.h</a> (modified), <a class="el" href="_numeric_addressed_register_catalogue_8cc.html">src/NumericAddressedRegisterCatalogue.cc</a> (modified)</p>
 <ul>
@@ -208,7 +208,7 @@ NumericAddressedRegisterCatalogue (modified)</h2>
 <li><code>getBackendRegister</code> (modified): keeps synthesising canonical interrupt path entries, which exist only after finalisation, and its error for an unknown <code>!</code> path states that a missing <code>finaliseInterruptBookkeeping()</code> is a possible cause. Without that, a missed call reports a legal path as an illegal one. No test asserts the message.</li>
 <li>Class documentation (new): a doc block on the class states that a filled catalogue must be finalised once with <code>finaliseInterruptBookkeeping()</code> before it is used, and that it applies to whoever fills a catalogue, the parsers of this project being its in-tree callers; the class has no doc block today.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md64"></a>
+<h2><a class="anchor" id="autotoc_md74"></a>
 NumericAddressedBackend (modified)</h2>
 <p>Location: <a class="el" href="_numeric_addressed_backend_8h.html">include/NumericAddressedBackend.h</a> (modified), <a class="el" href="_numeric_addressed_backend_8cc.html">src/NumericAddressedBackend.cc</a> (modified)</p>
 <ul>
@@ -223,7 +223,7 @@ NumericAddressedBackend (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md65"></a>
+<h2><a class="anchor" id="autotoc_md75"></a>
 detail::JsonAddressSpaceEntry (modified)</h2>
 <p>Location: <a class="el" href="_json_map_file_parser_8cc.html">src/JsonMapFileParser.cc</a> (modified)</p>
 <ul>
@@ -235,7 +235,7 @@ detail::JsonAddressSpaceEntry (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md66"></a>
+<h2><a class="anchor" id="autotoc_md76"></a>
 detail::JsonMapFileParser::Imp (modified)</h2>
 <p>Location: <a class="el" href="_json_map_file_parser_8cc.html">src/JsonMapFileParser.cc</a> (modified)</p>
 <ul>
@@ -246,7 +246,7 @@ detail::JsonMapFileParser::Imp (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md67"></a>
+<h2><a class="anchor" id="autotoc_md77"></a>
 TraditionalMapFileParser (modified)</h2>
 <p>Location: <a class="el" href="_traditional_map_file_parser_8h.html">include/TraditionalMapFileParser.h</a> (modified), <a class="el" href="_traditional_map_file_parser_8cc.html">src/TraditionalMapFileParser.cc</a> (modified)</p>
 <ul>
@@ -260,7 +260,7 @@ TraditionalMapFileParser (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md68"></a>
+<h2><a class="anchor" id="autotoc_md78"></a>
 nlohmann::adl_serializer (modified)</h2>
 <p>Location: <a class="el" href="_json_extensions_8h.html">include/JsonExtensions.h</a> (modified)</p>
 <ul>
@@ -282,7 +282,7 @@ nlohmann::adl_serializer (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md69"></a>
+<h2><a class="anchor" id="autotoc_md79"></a>
 async::GenericMuxedInterruptDistributor (modified)</h2>
 <p>Location: <a class="el" href="_generic_muxed_interrupt_distributor_8h.html">include/async/GenericMuxedInterruptDistributor.h</a> (modified), <a class="el" href="_generic_muxed_interrupt_distributor_8cc.html">src/async/GenericMuxedInterruptDistributor.cc</a> (modified)</p>
 <ul>
@@ -292,7 +292,7 @@ async::GenericMuxedInterruptDistributor (modified)</h2>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md70"></a>
+<h2><a class="anchor" id="autotoc_md80"></a>
 Alternatives considered</h2>
 <ul>
 <li>A side map of pending references filled while <code>addInfos</code> runs: rejected. It duplicates the field and needs one recording point per kind of derived register, so every new kind would have to be taught that recording.</li>
@@ -306,7 +306,7 @@ Alternatives considered</h2>
 <li>Resolving before the augmentation: rejected. Implicit <code>ISR</code> ids are known only after it.</li>
 <li>A <code>finalised</code> flag guarding the indexes: rejected. It only turns a missed call into a different error message; the obligation is documented on the method, on the class and on the catalogue-taking backend constructor, and the parsers that produce complete catalogues are tested.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md71"></a>
+<h1><a class="anchor" id="autotoc_md81"></a>
 Test plan</h1>
 <ul>
 <li><code><a class="el" href="test_json_map_file_parser_8cpp.html">tests/executables_src/testJsonMapFileParser.cpp</a></code> (modified)<ul>

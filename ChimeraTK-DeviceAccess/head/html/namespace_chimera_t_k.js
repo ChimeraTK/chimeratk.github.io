@@ -318,6 +318,7 @@ var namespace_chimera_t_k =
     [ "INSTANTIATE_TEMPLATE_FOR_CHIMERATK_USER_TYPES", "namespace_chimera_t_k.html#a40ba02c9fbdb3da52b45a277fb86c1a3", null ],
     [ "LogicalNameMapParser::getValueFromXmlSubnode< std::string >", "namespace_chimera_t_k.html#a5d2883c80d865af8a648890d5c58a02c", null ],
     [ "LogicalNameMapParser::getValueFromXmlSubnode< std::string >", "namespace_chimera_t_k.html#a5d2883c80d865af8a648890d5c58a02c", null ],
+    [ "NLOHMANN_JSON_SERIALIZE_ENUM", "namespace_chimera_t_k.html#a7a8da33389b6a04d55226fb87b5eac5f", null ],
     [ "numericToUserType", "namespace_chimera_t_k.html#aa159464ac26217627bc921cc3e9f3c62", null ],
     [ "operator*", "namespace_chimera_t_k.html#aff4ac0544a7ecac72fb62a82278824cb", null ],
     [ "operator+", "namespace_chimera_t_k.html#a5e854b4410176a3de00a75be5c250d14", null ],

@@ -11,7 +11,8 @@ var searchData=
   ['011_3a_20grouped_20demultiplexing_20of_20muxed_202d_20channel_20slices_8',['CR-011: Grouped demultiplexing of muxed 2D channel slices',['../md_doc_2change-requests_2_c_r-011-grouped-demultiplexing-of-muxed-channel-slices.html',1,'change_requests']]],
   ['012_3a_20backend_20specific_20interrupt_20handler_20entries_20in_20the_20jmap_20file_9',['CR-012: Backend-specific interrupt handler entries in the JMAP file',['../md_doc_2change-requests_2_c_r-012-backend-specific-interrupt-handler-entries.html',1,'change_requests']]],
   ['017_3a_20confine_20boost_20program_5foptions_20to_20the_20device_20to_20jmap_20tool_10',['CR-017: Confine Boost program_options to the device-to-jmap tool',['../md_doc_2change-requests_2_c_r-017-confine-boost-program-options-to-tool.html',1,'change_requests']]],
-  ['019_3a_20implicit_20interrupt_20registers_20from_20intc_20isr_20bit_20fields_11',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
-  ['020_3a_20register_20name_20references_20in_20triggeredbyinterrupt_12',['CR-020: Register-name references in triggeredByInterrupt',['../md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html',1,'change_requests']]],
-  ['0wip_13',['Technical specification: Mapping of DataConsistencyKeys to VersionNumbers V0.0WIP',['../spec__data_consistency_key_mapping.html',1,'']]]
+  ['018_3a_20per_20field_20inheritance_20of_20jmap_20addresses_11',['CR-018: per-field inheritance of JMAP addresses',['../md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html',1,'change_requests']]],
+  ['019_3a_20implicit_20interrupt_20registers_20from_20intc_20isr_20bit_20fields_12',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
+  ['020_3a_20register_20name_20references_20in_20triggeredbyinterrupt_13',['CR-020: Register-name references in triggeredByInterrupt',['../md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html',1,'change_requests']]],
+  ['0wip_14',['Technical specification: Mapping of DataConsistencyKeys to VersionNumbers V0.0WIP',['../spec__data_consistency_key_mapping.html',1,'']]]
 ];

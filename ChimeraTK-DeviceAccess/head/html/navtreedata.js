@@ -142,11 +142,11 @@ var NAVTREE =
     ] ],
     [ "Using push-type inputs with AccessMode::wait_for_new_data", "wait_for_new_data.html", null ],
     [ "XDMA backend", "md_doc_2xdma__backend.html", [
-      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md89", null ],
-      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md90", [
-        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md91", null ],
-        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md92", null ],
-        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md93", null ]
+      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md99", null ],
+      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md100", [
+        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md101", null ],
+        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md102", null ],
+        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md103", null ]
       ] ]
     ] ],
     [ "Change Requests", "change_requests.html", [
@@ -210,35 +210,47 @@ var NAVTREE =
         ] ],
         [ "Test plan", "md_doc_2change-requests_2_c_r-017-confine-boost-program-options-to-tool.html#autotoc_md45", null ]
       ] ],
-      [ "CR-019: Implicit interrupt registers from INTC ISR bit fields", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html", [
-        [ "Requirements", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md47", null ],
-        [ "Specifications", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md48", [
-          [ "NumericAddressedRegisterCatalogue (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md49", null ],
-          [ "async::MuxedInterruptDistributorFactory (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md50", null ],
-          [ "async::GenericMuxedInterruptDistributor (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md51", null ],
-          [ "getInterruptControllerNameAndDescription (new)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md52", null ],
-          [ "detail::InterruptHandlerEntry (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md53", null ],
-          [ "detail::JsonMapFileParser::Imp (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md54", null ],
-          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md55", null ]
+      [ "CR-018: per-field inheritance of JMAP addresses", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html", [
+        [ "Requirements", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md47", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md48", [
+          [ "JsonAddressSpaceEntry (modified)", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md49", null ],
+          [ "JsonAddressSpaceEntry::Address (modified)", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md50", null ],
+          [ "JsonMapFileParser::parse (modified)", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md51", null ],
+          [ "Format documentation (modified)", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md52", null ],
+          [ "chimeratk-map-to-jmap (modified)", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md53", null ],
+          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md54", null ]
         ] ],
-        [ "Test plan", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md56", null ]
+        [ "Test plan", "md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html#autotoc_md55", null ]
+      ] ],
+      [ "CR-019: Implicit interrupt registers from INTC ISR bit fields", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html", [
+        [ "Requirements", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md57", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md58", [
+          [ "NumericAddressedRegisterCatalogue (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md59", null ],
+          [ "async::MuxedInterruptDistributorFactory (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md60", null ],
+          [ "async::GenericMuxedInterruptDistributor (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md61", null ],
+          [ "getInterruptControllerNameAndDescription (new)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md62", null ],
+          [ "detail::InterruptHandlerEntry (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md63", null ],
+          [ "detail::JsonMapFileParser::Imp (modified)", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md64", null ],
+          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md65", null ]
+        ] ],
+        [ "Test plan", "md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html#autotoc_md66", null ]
       ] ],
       [ "CR-020: Register-name references in triggeredByInterrupt", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html", [
-        [ "Requirements", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md58", null ],
-        [ "Specifications", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md59", [
-          [ "doc/jmapFormat.dox (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md60", null ],
-          [ "schemas/jmap.schema.json (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md61", null ],
-          [ "NumericAddressedRegisterInfo (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md62", null ],
-          [ "NumericAddressedRegisterCatalogue (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md63", null ],
-          [ "NumericAddressedBackend (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md64", null ],
-          [ "detail::JsonAddressSpaceEntry (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md65", null ],
-          [ "detail::JsonMapFileParser::Imp (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md66", null ],
-          [ "TraditionalMapFileParser (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md67", null ],
-          [ "nlohmann::adl_serializer (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md68", null ],
-          [ "async::GenericMuxedInterruptDistributor (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md69", null ],
-          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md70", null ]
+        [ "Requirements", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md68", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md69", [
+          [ "doc/jmapFormat.dox (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md70", null ],
+          [ "schemas/jmap.schema.json (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md71", null ],
+          [ "NumericAddressedRegisterInfo (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md72", null ],
+          [ "NumericAddressedRegisterCatalogue (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md73", null ],
+          [ "NumericAddressedBackend (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md74", null ],
+          [ "detail::JsonAddressSpaceEntry (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md75", null ],
+          [ "detail::JsonMapFileParser::Imp (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md76", null ],
+          [ "TraditionalMapFileParser (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md77", null ],
+          [ "nlohmann::adl_serializer (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md78", null ],
+          [ "async::GenericMuxedInterruptDistributor (modified)", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md79", null ],
+          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md80", null ]
         ] ],
-        [ "Test plan", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md71", null ]
+        [ "Test plan", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md81", null ]
       ] ]
     ] ],
     [ "Todo List", "todo.html", null ],
@@ -286,9 +298,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_access_mode_8cc.html",
-"_l_n_m_backend_bit_accessor_8cc.html#a8c9f67bf29e708e827da1dcb0376dcf0",
-"_shared_accessor_8h.html",
-"_wrong_version_backend_compat_8cc.html#acf20195ef52a87fb1f4eaaa6e4ae2769",
+"_l_n_m_backend_bit_accessor_8cc.html",
+"_shared_accessor_8cc_source.html",
+"_wrong_version_backend_compat_8cc.html",
 "class_chimera_t_k_1_1_backend_register_catalogue_impl_iterator.html#a2cfdacb8a247e0615094b61dae8814a6",
 "class_chimera_t_k_1_1_data_consistency_group_detail_1_1_simple_matcher.html#a592358dc098c43b42cdb4d93aea23e5f",
 "class_chimera_t_k_1_1_device_backend_impl.html#af3d0bf8e10ed0ea9fabb1b8ed9146ebc",
@@ -306,23 +318,23 @@ var NAVTREEINDEX =
 "class_chimera_t_k_1_1_unified_backend_test.html#a7cbeaffc7a70b33d444c59af4ac20f55",
 "class_chimera_t_k_1_1async_1_1_data_consistency_key.html#a947c92c4328b5a17697a2160783b530c",
 "class_chimera_t_k_1_1async_1_1_sub_domain.html#a057ecf736f834f5435fe017f6f196991",
-"class_device_info_map_test.html",
-"dir_b4571562bd481b666bda134c30b2f985.html",
-"lmap.html#plugins_reference_force_read_only",
-"namespace_chimera_t_k_1_1_raw_converter.html",
-"struct_acknowledge_test.html",
-"struct_chimera_t_k_1_1_dummy_protocol1.html#a4b069fe0d9e019addd3fd1668bb31632",
-"struct_chimera_t_k_1_1_n_d_register_accessor_1_1_buffer.html#a47dc8d04783d384a4dac838ed6cc58f4",
-"struct_chimera_t_k_1_1_unified_backend_test_1_1switch_read_only__proxy__helper_3_01_t_00_01false_01_4.html#a762986b737c6a0a1d176ea25b697fc80",
-"struct_fixture.html#a7bd87f852602d02a205b4a811530dfe4",
-"struct_muxed_nodma_async.html#a6aca622457f955e40078358e31d029ad",
-"struct_reg_full_area.html#a64e7e4fdf34e1cdd17cfa10ad334b3d5",
-"struct_scalar_descriptor.html",
-"structdatafrom4__8__3.html",
-"test_generic_muxed_interrupt_distributor_8cpp.html#a67b7d13a8d020b74ec1eae97badd7e82",
-"test_math_plugin_data_validity_8cpp.html#a0d6de50cd7f9e4c3769edafff9c39a9c",
-"test_run_time_backend_loading_8cpp.html#a6b2a3852db8bb19ab6909bac01859985",
-"test_void_register_accessor_8cpp.html#ae467cf89861e0c1ed8f28e2c6178ea32"
+"class_decorator_test_accessor.html#afa6ec86001c413553bdd571d079d0982",
+"dir_b35ccfff742bbee9ac938f970bb4baeb.html",
+"lmap.html#plugins_reference_force_polling_read",
+"namespace_chimera_t_k.html#aefbbe1fd9e4eefc7aa088b1242274ee7a168b97c08a29d6cd39c5aeeb3e6cc842",
+"shared_dummy_helpers_8h.html#a5b3d60e5fcaf56142c47fa3f95408a2e",
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a82af2a6ca8dacbf0b4323c9f0983250e",
+"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#ace9cf231dc25ad96fe4197366b50f1b8",
+"struct_chimera_t_k_1_1_unified_backend_test_1_1set_force_data_loss_write__proxy__helper.html#ad87ddb8699f13344d4613061db591484",
+"struct_f.html",
+"struct_muxed_nodma.html#ae995532034e115976c1fc5f48fee8e85",
+"struct_reg_constant.html#ad5740f519cd9b5aa5e61af21c33bb81c",
+"struct_regs3_type.html#a0a868e6d036b602f650a14097702c5d3",
+"structcanonical_interrupt4__8b.html",
+"test_generic_muxed_interrupt_distributor_8cpp.html#a2f83e4a3ce1c9e0cee58fc5f8d8befb5",
+"test_map_file_parser_8cpp.html#a7601abaf3ebdbf7019874a1e0139e8b3",
+"test_rebot_connection_timeouts_8cpp.html#abf78619de0cef368f25f0dffd14757c8",
+"test_utilities_8cpp.html#aaf82322cb75d013ed53766245f84bf60"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

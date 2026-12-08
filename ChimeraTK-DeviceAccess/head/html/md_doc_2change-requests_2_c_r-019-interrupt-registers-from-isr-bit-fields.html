@@ -93,9 +93,9 @@ $(document).ready(function(){initNavTree('md_doc_2change-requests_2_c_r-019-inte
   <div class="headertitle"><div class="title">CR-019: Implicit interrupt registers from INTC ISR bit fields</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md46"></a> Synopsis: The interrupts of an <code>INTC</code> interrupt controller can only be referred to by their numeric id. The 1-bit children of the controller's <code>ISR</code> register shall implicitly become interrupt registers carrying the id <code>[&lt;handler id&gt;, &lt;bit position&gt;]</code>, so that interrupts can be referred to by name.</p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md56"></a> Synopsis: The interrupts of an <code>INTC</code> interrupt controller can only be referred to by their numeric id. The 1-bit children of the controller's <code>ISR</code> register shall implicitly become interrupt registers carrying the id <code>[&lt;handler id&gt;, &lt;bit position&gt;]</code>, so that interrupts can be referred to by name.</p>
 <p>Status: DONE</p>
-<h1><a class="anchor" id="autotoc_md47"></a>
+<h1><a class="anchor" id="autotoc_md57"></a>
 Requirements</h1>
 <p>Aspect: interrupts derived from the <code>ISR</code> of an <code>INTC</code> controller.</p>
 <ul>
@@ -126,7 +126,7 @@ Requirements</h1>
 <li>Augmentation is a capability of a controller type, not of <code>INTC</code> alone: the mechanism must let a controller type supply its own augmentation.</li>
 <li>The factory offers no public way to register a further controller type yet, so only the built-in <code>INTC</code> augments for now. Adding that registration is deferred to a separate change request; the design assumes it will exist.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md48"></a>
+<h1><a class="anchor" id="autotoc_md58"></a>
 Specifications</h1>
 <ul>
 <li>Documentation: <code><a class="el" href="jmap_format_8dox.html">doc/jmapFormat.dox</a></code> (modified).<ul>
@@ -136,7 +136,7 @@ Specifications</h1>
 </ul>
 </li>
 </ul>
-<h2><a class="anchor" id="autotoc_md49"></a>
+<h2><a class="anchor" id="autotoc_md59"></a>
 NumericAddressedRegisterCatalogue (modified)</h2>
 <p>Location: <code><a class="el" href="_numeric_addressed_register_catalogue_8h.html">include/NumericAddressedRegisterCatalogue.h</a></code> (modified), <code><a class="el" href="_numeric_addressed_register_catalogue_8cc.html">src/NumericAddressedRegisterCatalogue.cc</a></code> (modified).</p>
 <ul>
@@ -157,7 +157,7 @@ NumericAddressedRegisterCatalogue (modified)</h2>
 <li>The derived <code>modifyRegister</code> hides the non-virtual base method, so callers on the concrete type also run the bookkeeping; for a non-interrupt register the helper does nothing. This mirrors the existing non-virtual <code>addRegister</code> override.</li>
 <li>Dependencies: none new.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md50"></a>
+<h2><a class="anchor" id="autotoc_md60"></a>
 async::MuxedInterruptDistributorFactory (modified)</h2>
 <p>Location: <code><a class="el" href="_muxed_interrupt_distributor_8h.html">include/async/MuxedInterruptDistributor.h</a></code> (modified), <code><a class="el" href="_muxed_interrupt_distributor_8cc.html">src/async/MuxedInterruptDistributor.cc</a></code> (modified).</p>
 <ul>
@@ -181,7 +181,7 @@ async::MuxedInterruptDistributorFactory (modified)</h2>
 </li>
 <li>Dependencies: the augmenter of <code>INTC</code> and <code>async::GenericMuxedInterruptDistributor::augmentCatalogue</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md51"></a>
+<h2><a class="anchor" id="autotoc_md61"></a>
 async::GenericMuxedInterruptDistributor (modified)</h2>
 <p>Location: <code><a class="el" href="_generic_muxed_interrupt_distributor_8h.html">include/async/GenericMuxedInterruptDistributor.h</a></code> (modified), <code><a class="el" href="_generic_muxed_interrupt_distributor_8cc.html">src/async/GenericMuxedInterruptDistributor.cc</a></code> (modified).</p>
 <ul>
@@ -208,7 +208,7 @@ async::GenericMuxedInterruptDistributor (modified)</h2>
 </li>
 <li>Dependencies: <code>NumericAddressedRegisterCatalogue::modifyRegister</code> (new) and <code>GenericMuxedInterruptDistributor::create</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md52"></a>
+<h2><a class="anchor" id="autotoc_md62"></a>
 getInterruptControllerNameAndDescription (new)</h2>
 <p>Location: <code><a class="el" href="_json_map_file_parser_8cc.html">src/JsonMapFileParser.cc</a></code> (modified).</p>
 <ul>
@@ -223,7 +223,7 @@ getInterruptControllerNameAndDescription (new)</h2>
 </li>
 <li>Dependencies: none new.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md53"></a>
+<h2><a class="anchor" id="autotoc_md63"></a>
 detail::InterruptHandlerEntry (modified)</h2>
 <p>Location: <code><a class="el" href="_json_map_file_parser_8cc.html">src/JsonMapFileParser.cc</a></code> (modified).</p>
 <ul>
@@ -247,7 +247,7 @@ detail::InterruptHandlerEntry (modified)</h2>
 </li>
 <li>Dependencies: the <code>MuxedInterruptDistributorFactory</code> dispatcher.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md54"></a>
+<h2><a class="anchor" id="autotoc_md64"></a>
 detail::JsonMapFileParser::Imp (modified)</h2>
 <p>Location: <code><a class="el" href="_json_map_file_parser_8cc.html">src/JsonMapFileParser.cc</a></code> (modified).</p>
 <ul>
@@ -259,7 +259,7 @@ detail::JsonMapFileParser::Imp (modified)</h2>
 </li>
 <li>Dependencies: <code>InterruptHandlerEntry::augmentCatalogue</code>.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md55"></a>
+<h2><a class="anchor" id="autotoc_md65"></a>
 Alternatives considered</h2>
 <ul>
 <li>Temporarily creating a distributor and calling a virtual augment method on it: rejected. A distributor needs a <code>SubDomain</code> holding a backend, and its constructor opens the ISR/IER accessors; neither exists at parse time. It would need a parent-less construction path and the backend-dependent setup moved out of the constructor.</li>
@@ -271,7 +271,7 @@ Alternatives considered</h2>
 <li>Excluding the <code>BUF0</code>/<code>BUF1</code> buffer views of <code>ISR</code> from the child scan so a double-buffered <code>ISR</code> still parses: rejected. The child scan enumerates the catalogue by path component and does not special-case the buffer views, so a double-buffered <code>ISR</code> is an error (see Requirements).</li>
 <li>Detecting a <code>channels</code> layout below <code>ISR</code> by <code>channels.size() != 1</code> alone: rejected. A <code>channels</code> dictionary with a single channel leaves the register with one channel and one element, indistinguishable from a scalar by count. The check instead requires the single channel to span the whole element word (<code>bitOffset</code> 0 and <code>width</code> equal to the element pitch), which a scalar register always satisfies and a <code>channels</code> register does not, since its channel <code>width</code> is the channel's own width. Detecting the layout by <code>elementPitchBits</code> was rejected as well: a <code>channels</code> register may set an explicit <code>pitch</code> that coincides with a scalar element size, while the channel-word comparison holds in all cases.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md56"></a>
+<h1><a class="anchor" id="autotoc_md66"></a>
 Test plan</h1>
 <ul>
 <li><code>tests/simpleJsonFile.jmap</code> (modified)<ul>

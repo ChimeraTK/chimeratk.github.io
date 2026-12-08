@@ -128,9 +128,9 @@ Address</h2>
   }
 }
 </pre><p>The <code>address</code> object has the following members: </p><ul>
-<li><code>type</code> - either <code>"IO"</code> (the default, an address on the I/O bus) or <code>"DMA"</code>. A DMA address is typically used for bulk data acquisition registers. </li>
-<li><code>channel</code> - the bus channel (bar) number, defaults to <code>0</code>. For DMA addresses the channel is mapped to a device bar by adding an offset of 13, mirroring the convention of the old map file format in which DMA bars started at an offset of 13 (so a DMA channel of <code>0</code> corresponds to device bar 13). </li>
-<li><code>offset</code> - the byte offset of the register inside the channel, given either as a plain decimal number or as a hexadecimal string.</li>
+<li><code>offset</code> - the byte offset of the register inside the channel, given either as a plain decimal number or as a hexadecimal string. A present <code>address</code> must give it; a map that omits it is rejected. </li>
+<li><code>type</code> - either <code>"IO"</code> (the default, an address on the I/O bus) or <code>"DMA"</code>. A DMA address is typically used for bulk data acquisition registers. It may be omitted and is inherited, see <a class="el" href="jmap.html#jmap_address_inheritance">Address inheritance</a>. </li>
+<li><code>channel</code> - the bus channel (bar) number, defaults to <code>0</code>. For DMA addresses the channel is mapped to a device bar by adding an offset of 13, mirroring the convention of the old map file format in which DMA bars started at an offset of 13 (so a DMA channel of <code>0</code> corresponds to device bar 13). It may be omitted and is inherited, see <a class="el" href="jmap.html#jmap_address_inheritance">Address inheritance</a>.</li>
 </ul>
 <p>An <code>address</code> may also be omitted and inherited from a parent module; this is described together with modules in <a class="el" href="jmap.html#jmap_modules">Modules and hierarchical names</a>.</p>
 <h2><a class="anchor" id="jmap_access"></a>
@@ -146,7 +146,8 @@ Access</h2>
     "address": { "channel": 2, "offset": "0x8000" }
   }
 }
-</pre><h2><a class="anchor" id="jmap_elements"></a>
+</pre><p>An entry that gives no <code>access</code> inherits the <code>access</code> of its parent, together with the parent's <code>triggeredByInterrupt</code>. This holds wherever the entry takes its address from, an own <code>address</code> included. An own <code>access</code> suppresses the inheritance: the entry keeps its own access and inherits no interrupt. A register that resolves neither is read/write. Because the two are inherited together, an entry that gives both an own <code>access</code> and an own <code>triggeredByInterrupt</code> is rejected.</p>
+<h2><a class="anchor" id="jmap_elements"></a>
 Number of elements and bytes per element</h2>
 <p>By default a register holds a single element of 4 bytes. A register holding more than one element is declared by giving the number of elements and the size of each element: </p><ul>
 <li><code>numberOfElements</code> - the number of elements, defaults to <code>1</code>. </li>
@@ -160,7 +161,8 @@ Number of elements and bytes per element</h2>
     "address": { "channel": 0, "offset": 2048 }
   }
 }
-</pre><h2><a class="anchor" id="jmap_representation"></a>
+</pre><p>An entry that omits its whole <code>address</code> and gives no <code>channels</code> inherits both values from its parent, and its own values override the inherited ones. Every other entry takes its own values, falling back to the defaults of <code>1</code> and <code>4</code>. An own <code>bytesPerElement</code> also sets the element pitch from its own size; the pitch is never taken over from above. A <code>bytesPerElement</code> of <code>0</code> means not given, so it falls back as an omitted one.</p>
+<h2><a class="anchor" id="jmap_representation"></a>
 Representation</h2>
 <p>The <code>representation</code> object describes how the raw data is interpreted by the application layer. The following members and values are supported: </p><ul>
 <li><code>type</code> - one of <code>"fixedPoint"</code> (the default), <code>"IEEE754"</code> (single or double precision floating point, see below), <code>"string"</code> (an ASCII string) or <code>"void"</code> (used for pure interrupt sources, see <a class="el" href="jmap.html#jmap_interrupts">Interrupts</a>). </li>
@@ -243,7 +245,7 @@ Module-Level Selection Inheritance</h3>
 Modules and hierarchical names</h1>
 <h2><a class="anchor" id="jmap_simple_modules"></a>
 Modules</h2>
-<p>A register/module in the <code>addressSpace</code> without an <code>address</code> is a module: it groups nested registers and modules below it by providing a <code>children</code> dictionary keyed by the children's names, and contributes its own name (its <code>addressSpace</code> / <code>children</code> key) to the hierarchical path of everything beneath it. A module is not a register and carries no data of its own. Example (from <code>simpleJsonFile.jmap</code>): </p><pre class="fragment">"addressSpace": {
+<p>A module is an entry that gives neither a <code>representation</code> nor an own <code>address:</code> it groups nested registers and modules below it by providing a <code>children</code> dictionary keyed by the children's names, and contributes its own name (its <code>addressSpace</code> / <code>children</code> key) to the hierarchical path of everything beneath it. A module is not a register and carries no data of its own. It stays a module even where an address exists above it, and its <code>children</code> resolve that address through it (see <a class="el" href="jmap.html#jmap_address_inheritance">Address inheritance</a>). An entry that carries a <code>representation</code> always becomes a register, so a register that resolves no address is rejected. Example (from <code>simpleJsonFile.jmap</code>): </p><pre class="fragment">"addressSpace": {
   "APP": {
     "children": {
       "STATUS": {
@@ -279,7 +281,7 @@ Modules</h2>
 </pre><p>This yields the same registers <code>APP/STATUS</code> and <code>APP.CONTROL</code> as before, but in addition a register <code>APP</code> for the raw area containing both registers.</p>
 <h2><a class="anchor" id="jmap_address_inheritance"></a>
 Address inheritance</h2>
-<p>A child entry does not have to carry an address of its own: it inherits the address of the nearest ancestor that does. The inheritance works per field of the address entry, so e.g. only the <code>type</code> and <code>channel</code> may be inherited while the <code>offset</code> is overridden. Example (identical outcome to the last example above): </p><pre class="fragment">"addressSpace": {
+<p>A child entry does not have to carry an address of its own: it inherits the address of the nearest ancestor that does. The inheritance works per field of the address entry. An omitted <code>address</code> is inherited as a whole, the <code>offset</code> included. A present <code>address</code> gives its own <code>offset</code>, while <code>type</code> and <code>channel</code> may be omitted and are inherited from the parent. An own <code>type</code> drops the inherited <code>channel</code>, so an omitted <code>channel</code> is then <code>0</code>, since a channel means something different per <code>type</code>; an own <code>channel</code> is kept, whatever the <code>type</code> resolves to. Only where no entry above gives an address do they default to <code>"IO"</code> and <code>0</code>. Example (identical outcome to the last example above, the <code>STATUS</code> child resolving <code>numberOfElements</code> <code>2</code> from <code>APP</code> as well): </p><pre class="fragment">"addressSpace": {
   "APP": {
     "address": { "type": "IO", "channel": 2, "offset": "0x8000" },
     "numberOfElements": 2,
@@ -310,9 +312,9 @@ Interrupts</h2>
     }
   }
 }
-</pre><p>The JSON schema distributed with this project (<code>schemas/jmap.schema.json</code>) is advisory only and meant for interactive validation in editors; it is not enforced by the parser.</p>
+</pre><p>The JSON schema distributed with this project (<code>submodules/jmap-formatter/jmap.schema.json</code>) is advisory only and meant for interactive validation in editors; it is not enforced by the parser.</p>
 <p>Registers can be triggered by an interrupt. The <code>"triggeredByInterrupt"</code> field contains the full interrupt id, which is an array of all ids and sub-ids as described in the <code>interruptHandler</code> object. Such registers are always read-only, hence the <code>"triggeredByInterrupt"</code> field is mutually exclusive with the <code>"access"</code> field.</p>
-<p>Plain interrupts have a <code>representation</code> of type <code>"void"</code> and must not have an address. Example: </p><pre class="fragment">"addressSpace": {
+<p>Plain interrupts have a <code>representation</code> of type <code>"void"</code>. Such an entry forbids an own <code>address</code> and takes no <code>offset</code> from its ancestry, so its children inherit no address from it. It may take its <code>triggeredByInterrupt</code> from above like any entry; where none resolves, it is a void register without an interrupt. A child of it that gives no <code>access</code> of its own is interrupt-driven on the id the void entry resolves. Example: </p><pre class="fragment">"addressSpace": {
   "PRIMARY_INTERRUPT_3": {
     "triggeredByInterrupt": [3],
     "representation": { "type": "void" }
@@ -362,7 +364,7 @@ Interrupts derived from the ISR bit fields of an INTC controller</h2>
 <p>The <code>ISR</code> register must be a scalar register: one element, one channel and no <code>channels</code> dictionary. It must not be double-buffered, and deeper levels below <code>ISR</code> are not allowed. Every child of <code>ISR</code> must be a qualifying 1-bit bit field at the same bar and address as <code>ISR</code>, and two children must not cover the same bit position. A child must not declare its own <code>triggeredByInterrupt:</code> an <code>ISR</code> child is derived, so a declared interrupt is redundant. An <code>ISR</code> without any child is allowed and changes nothing; an <code>INTC</code> handler whose <code>P/ISR</code> does not exist is an error while parsing the map file. All of these conditions are validated while parsing the map file.</p>
 <h2><a class="anchor" id="jmap_2d"></a>
 2D multiplexed registers</h2>
-<p>A register holding several channels of time-multiplexed samples is declared by giving a flat <code>channels</code> entry together with <code>numberOfElements</code> and <code>pitch:</code> </p><ul>
+<p>A register holding several channels of time-multiplexed samples is declared by giving a flat <code>channels</code> entry together with <code>numberOfElements</code> and <code>pitch</code>. Such a register must give its own <code>address</code>; a map that omits it is rejected: </p><ul>
 <li><code>numberOfElements</code> - the number of samples (time slots) per channel. </li>
 <li><code>pitch</code> - the number of bytes between two samples of the same channel. </li>
 <li><code>channels</code> - the channels, given as a dictionary keyed by channel <code>name</code>. Each channel value has a byte <code>offset</code> relative to the register base address, a <code>bytesPerElement</code> and an optional <code>representation</code>. (Channel order in memory follows the <code>offset</code>, independent of the order of the dictionary keys.) An optional per-channel <code>selectedBy</code> selects a muxed channel (see <a class="el" href="jmap.html#jmap_channel_selection">Conditional channels</a>).</li>
