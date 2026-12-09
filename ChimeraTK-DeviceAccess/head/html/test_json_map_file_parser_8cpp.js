@@ -10,7 +10,7 @@ var test_json_map_file_parser_8cpp =
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#aba72017b20d4233d10260648e761dee9", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a3084db5bae42fd09570385322d6cc813", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a3dc129e119bb14293431778466bf1c54", null ],
-    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a3021bb347fd99a327311b1f0a0916a0a", null ],
+    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#ae5a4cf03d573c9a62921562e9c478db1", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a79969369638c6fd2b1b3b0aaece984a3", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a4a8320d2d1715f8fe022210a993393b0", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a41ff00ae875034abbb0b72de9c69d7a0", null ],
@@ -44,6 +44,7 @@ var test_json_map_file_parser_8cpp =
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#ae653fc72d070ec67b403bb1671063526", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a34a7e0da2dca8ec4e1cf7ece18584eb3", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a5adcf7134c05a702bccf81723855ee7e", null ],
+    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a8d56002ffd22fe8605fb874910d2b314", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a5c090df9facd6827b03830607d3f7d72", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#ab304f128837dc127ee8d1c88521fe2a4", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#aa0093b0e41b373e0dffc86f4a0fbb3a9", null ],
@@ -71,5 +72,6 @@ var test_json_map_file_parser_8cpp =
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a7db698110349241d0343980830f736a0", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a109681a170d0d78369ede14442931d5b", null ],
     [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a9a422c7ce322d17b4e81cd6ff4381a85", null ],
-    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a8ff80a7938df51c46ac9797c0b96ffe4", null ]
+    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a8ff80a7938df51c46ac9797c0b96ffe4", null ],
+    [ "BOOST_AUTO_TEST_CASE", "test_json_map_file_parser_8cpp.html#a4f5051e5e5b345cac212685ad55fdace", null ]
 ];

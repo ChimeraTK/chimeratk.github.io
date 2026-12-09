@@ -1,5 +1,17 @@
 var NAVTREEINDEX25 =
 {
+"q_and_a.html":[12],
+"q_and_a.html#q_and_a_details":[12,0,0],
+"q_and_a.html#use_sequences":[12,1],
+"q_and_a.html#why_no_accessor_assignment":[12,0],
+"read__temperature__doocs__zmq_8cpp.html":[24,0,4,1,0],
+"read__temperature__doocs__zmq_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[24,0,4,1,0,0],
+"read__temperature__doocs__zmq_8cpp_source.html":[24,0,4,1,0],
+"read_temperature_doocs_zmq_8cpp-example.html":[25,6],
+"rebot_manual_test_8cpp.html":[24,0,8,5,0],
+"rebot_manual_test_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[24,0,8,5,0,0],
+"rebot_manual_test_8cpp_source.html":[24,0,8,5,0],
+"shared_dummy_helpers_8h.html":[24,0,8,2,3],
 "shared_dummy_helpers_8h.html#a5b3d60e5fcaf56142c47fa3f95408a2e":[24,0,8,2,3,1],
 "shared_dummy_helpers_8h.html#a5b3d60e5fcaf56142c47fa3f95408a2ea01b6e20344b68835c5ed1ddedf20d531":[24,0,8,2,3,1,1],
 "shared_dummy_helpers_8h.html#a5b3d60e5fcaf56142c47fa3f95408a2ead98a07f84921b24ee30f86fd8cd85c3c":[24,0,8,2,3,1,0],
@@ -237,17 +249,5 @@ var NAVTREEINDEX25 =
 "struct_chimera_t_k_1_1_dummy_protocol0.html":[21,0,1,51],
 "struct_chimera_t_k_1_1_dummy_protocol0.html":[23,0,1,45],
 "struct_chimera_t_k_1_1_dummy_protocol0.html#a142392a6596584712b98d0bf8f1b8e7b":[23,0,1,45,2],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a142392a6596584712b98d0bf8f1b8e7b":[21,0,1,51,2],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290":[23,0,1,45,6],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290":[21,0,1,51,6],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a3304a16c90d7b074fd305f83c278c6d2":[21,0,1,51,0],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a3304a16c90d7b074fd305f83c278c6d2":[23,0,1,45,0],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a34e6d1268c2884dc636da8612fcc73a4":[21,0,1,51,4],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a34e6d1268c2884dc636da8612fcc73a4":[23,0,1,45,4],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a369540e492a7e9a79bb6a72e88174c59":[21,0,1,51,5],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a369540e492a7e9a79bb6a72e88174c59":[23,0,1,45,5],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a482f185fcc7f26c3fa1ea1d4a0ebea9a":[23,0,1,45,8],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a482f185fcc7f26c3fa1ea1d4a0ebea9a":[21,0,1,51,8],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a5b1420d7783d3ff12b2e4dbaff6f283c":[21,0,1,51,7],
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a5b1420d7783d3ff12b2e4dbaff6f283c":[23,0,1,45,7]
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a142392a6596584712b98d0bf8f1b8e7b":[21,0,1,51,2]
 };

@@ -24,6 +24,7 @@ var searchData=
   ['cr_20018_3a_20per_20field_20inheritance_20of_20jmap_20addresses_21',['CR-018: per-field inheritance of JMAP addresses',['../md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html',1,'change_requests']]],
   ['cr_20019_3a_20implicit_20interrupt_20registers_20from_20intc_20isr_20bit_20fields_22',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
   ['cr_20020_3a_20register_20name_20references_20in_20triggeredbyinterrupt_23',['CR-020: Register-name references in triggeredByInterrupt',['../md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html',1,'change_requests']]],
-  ['creating_20custom_20backends_24',['Using and creating custom backends',['../custom_backends.html',1,'']]],
-  ['custom_20backends_25',['Using and creating custom backends',['../custom_backends.html',1,'']]]
+  ['cr_20021_3a_20secondarybufferaddress_20grammar_24',['CR-021: secondaryBufferAddress grammar',['../md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html',1,'change_requests']]],
+  ['creating_20custom_20backends_25',['Using and creating custom backends',['../custom_backends.html',1,'']]],
+  ['custom_20backends_26',['Using and creating custom backends',['../custom_backends.html',1,'']]]
 ];

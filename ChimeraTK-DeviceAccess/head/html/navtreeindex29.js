@@ -1,5 +1,17 @@
 var NAVTREEINDEX29 =
 {
+"struct_dummy_protocol_implementor.html#a8811cfa644621849fb6d5db4864ea6f4":[23,0,71,4],
+"struct_dummy_protocol_implementor.html#aa8cc5b73e31d4e73b04356e66992d9e6":[23,0,71,0],
+"struct_dummy_protocol_implementor.html#aad8be12f8e35d469f72496df11c3a607":[23,0,71,3],
+"struct_dummy_protocol_implementor.html#ac60d8e7bae14fda22982a49c54b3ca47":[23,0,71,5],
+"struct_eight_bit.html":[23,0,74],
+"struct_eight_bit.html#a443b792a036f1f27a300cc92e956859c":[23,0,74,2],
+"struct_eight_bit.html#a7bbc4a2b616519241bbc073d08aca91a":[23,0,74,1],
+"struct_eight_bit.html#ada1d203edb722385b547e1a5cfeccf57":[23,0,74,0],
+"struct_eight_bit_array.html":[23,0,75],
+"struct_eight_bit_array.html#a18358ef47656fa73584688f34d3913a5":[23,0,75,2],
+"struct_eight_bit_array.html#a1fb8ab5cd9a99bf08fb9ca1a0fffbf0c":[23,0,75,1],
+"struct_eight_bit_array.html#a46ec287fc844626b61db8a9250921954":[23,0,75,0],
 "struct_f.html":[23,0,76],
 "struct_f.html#a3eb03ed8921a8a364ada9e7dbc174e07":[23,0,76,1],
 "struct_f.html#a3eb03ed8921a8a364ada9e7dbc174e07":[23,0,76,3],
@@ -237,17 +249,5 @@ var NAVTREEINDEX29 =
 "struct_muxed_float.html#ac2ed6e04aa27438dd498a964b2eaf6fe":[23,0,128,5],
 "struct_muxed_float.html#afa07193a60d64bb2d09fc9bf64262eeb":[23,0,128,2],
 "struct_muxed_nodma.html":[23,0,129],
-"struct_muxed_nodma.html#a0eaff24f17b461542cdef95999c435a9":[23,0,129,6],
-"struct_muxed_nodma.html#a1adbbb37c289c6f2a3f07c2a87fbf146":[23,0,129,0],
-"struct_muxed_nodma.html#a425548b034688f17585edec0f70e41a1":[23,0,129,13],
-"struct_muxed_nodma.html#a429db4439da8a5085bcd8c9e4b366449":[23,0,129,4],
-"struct_muxed_nodma.html#a4e02071128c4034de310bd2fb78ad31c":[23,0,129,14],
-"struct_muxed_nodma.html#a67493c8d7df473470de22831461d572f":[23,0,129,10],
-"struct_muxed_nodma.html#a69a9085b14316f0b5948f0d0bc909278":[23,0,129,8],
-"struct_muxed_nodma.html#a730c7bafd1cbec43e6ef0295af3c6c31":[23,0,129,7],
-"struct_muxed_nodma.html#aab00d946f68e4c262be229e8574ee242":[23,0,129,3],
-"struct_muxed_nodma.html#abde157f19b5a23b729191fc47e887446":[23,0,129,9],
-"struct_muxed_nodma.html#ac46cfc342da85efa4f32c61d6dd71430":[23,0,129,12],
-"struct_muxed_nodma.html#aca6baaa1caf8c9d1c7318e029476cb55":[23,0,129,11],
-"struct_muxed_nodma.html#ad0c6ad67a09b84ae1b3f9639c69231c6":[23,0,129,1]
+"struct_muxed_nodma.html#a0eaff24f17b461542cdef95999c435a9":[23,0,129,6]
 };

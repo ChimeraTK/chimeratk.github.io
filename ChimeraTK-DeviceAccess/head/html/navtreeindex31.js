@@ -1,5 +1,17 @@
 var NAVTREEINDEX31 =
 {
+"struct_reg_channel_last.html#a46cec91b50788268befcc25fd96e43a5":[23,0,172,6],
+"struct_reg_channel_last.html#a78abcefcc42f58ef526ee79ac3f7abf2":[23,0,172,4],
+"struct_reg_channel_last.html#a8e9c7d1a0fbf0442a924a4c048dc85b5":[23,0,172,2],
+"struct_reg_channel_last.html#a9cdb4d16c2e1e73568df7f5134883ae1":[23,0,172,7],
+"struct_reg_channel_last.html#ab5e1fa8f758f3548367b97ffd778217f":[23,0,172,3],
+"struct_reg_channel_last.html#afa18cdd8eca454ae7995018141ebff2d":[23,0,172,1],
+"struct_reg_channel_last.html#afd1499d23610e1eb5a7298398910cc98":[23,0,172,0],
+"struct_reg_channel_last.html#afe11aa670f90670b04572f8639f9c5ff":[23,0,172,5],
+"struct_reg_constant.html":[23,0,173],
+"struct_reg_constant.html#a2cb9eb2e83105458dc024e34f9db77de":[23,0,173,3],
+"struct_reg_constant.html#a4bfe4c2a7c0fdf1bbe7431a76ea4ea48":[23,0,173,0],
+"struct_reg_constant.html#aaabf8d05a100fca532e8e5e784dafcc3":[23,0,173,4],
 "struct_reg_constant.html#ad5740f519cd9b5aa5e61af21c33bb81c":[23,0,173,1],
 "struct_reg_constant.html#af77d68b21b12af0ef01923cb79b13051":[23,0,173,2],
 "struct_reg_constant2.html":[23,0,174],
@@ -237,17 +249,5 @@ var NAVTREEINDEX31 =
 "struct_register_descriptor_base.html#a0c5aa1b770ce8013f65a2aa1ae66e082":[23,0,177,11],
 "struct_register_descriptor_base.html#a14ad808083b841a828bd231da9b65c01":[23,0,177,12],
 "struct_register_descriptor_base.html#a14ad808083b841a828bd231da9b65c01":[23,0,177,13],
-"struct_register_descriptor_base.html#a2400055ed5076b82e62c746f48f9a301":[23,0,177,3],
-"struct_register_descriptor_base.html#a2400055ed5076b82e62c746f48f9a301":[23,0,177,2],
-"struct_register_descriptor_base.html#a51d65d39543b08129a514efc338e0d2d":[23,0,177,8],
-"struct_register_descriptor_base.html#a51d65d39543b08129a514efc338e0d2d":[23,0,177,9],
-"struct_register_descriptor_base.html#a60a3b55ce39327bdc2c200e77c18b9ff":[23,0,177,14],
-"struct_register_descriptor_base.html#a69763ae2bf994bbc97be829123629c9d":[23,0,177,7],
-"struct_register_descriptor_base.html#a69763ae2bf994bbc97be829123629c9d":[23,0,177,6],
-"struct_register_descriptor_base.html#ab37f2475709b24565b586926c39cf882":[23,0,177,5],
-"struct_register_descriptor_base.html#ab37f2475709b24565b586926c39cf882":[23,0,177,4],
-"struct_register_descriptor_base.html#af57d0534ce35b70d52b2618ced6a5185":[23,0,177,1],
-"struct_register_descriptor_base.html#af57d0534ce35b70d52b2618ced6a5185":[23,0,177,0],
-"struct_regs3_type.html":[23,0,184],
-"struct_regs3_type.html#a0a868e6d036b602f650a14097702c5d3":[23,0,184,2]
+"struct_register_descriptor_base.html#a2400055ed5076b82e62c746f48f9a301":[23,0,177,3]
 };

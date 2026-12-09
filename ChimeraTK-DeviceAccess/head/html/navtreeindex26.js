@@ -1,5 +1,17 @@
 var NAVTREEINDEX26 =
 {
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290":[23,0,1,45,6],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290":[21,0,1,51,6],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a3304a16c90d7b074fd305f83c278c6d2":[21,0,1,51,0],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a3304a16c90d7b074fd305f83c278c6d2":[23,0,1,45,0],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a34e6d1268c2884dc636da8612fcc73a4":[21,0,1,51,4],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a34e6d1268c2884dc636da8612fcc73a4":[23,0,1,45,4],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a369540e492a7e9a79bb6a72e88174c59":[21,0,1,51,5],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a369540e492a7e9a79bb6a72e88174c59":[23,0,1,45,5],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a482f185fcc7f26c3fa1ea1d4a0ebea9a":[23,0,1,45,8],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a482f185fcc7f26c3fa1ea1d4a0ebea9a":[21,0,1,51,8],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a5b1420d7783d3ff12b2e4dbaff6f283c":[21,0,1,51,7],
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a5b1420d7783d3ff12b2e4dbaff6f283c":[23,0,1,45,7],
 "struct_chimera_t_k_1_1_dummy_protocol0.html#a82af2a6ca8dacbf0b4323c9f0983250e":[23,0,1,45,3],
 "struct_chimera_t_k_1_1_dummy_protocol0.html#a82af2a6ca8dacbf0b4323c9f0983250e":[21,0,1,51,3],
 "struct_chimera_t_k_1_1_dummy_protocol0.html#ab790036ec6c8b4debed7838602651d35":[21,0,1,51,1],
@@ -237,17 +249,5 @@ var NAVTREEINDEX26 =
 "struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html":[23,0,1,67,0],
 "struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html":[21,0,1,73,0],
 "struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#a8ece2ef3f5a98250ba4a7c0f27bf7680":[21,0,1,73,0,3],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#a8ece2ef3f5a98250ba4a7c0f27bf7680":[23,0,1,67,0,3],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aacb7faa6bfd67d69a6d9777d387ce3cd":[21,0,1,73,0,1],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aacb7faa6bfd67d69a6d9777d387ce3cd":[23,0,1,67,0,1],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aae6c539d4e6d69744cd2765a7459fb84":[21,0,1,73,0,2],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aae6c539d4e6d69744cd2765a7459fb84":[23,0,1,67,0,2],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#ae42dbc8275c406f7595ec52638a54e3c":[23,0,1,67,0,4],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#ae42dbc8275c406f7595ec52638a54e3c":[21,0,1,73,0,4],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html":[21,0,1,73,0,0],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html":[23,0,1,67,0,0],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#a837464e6eeb1759299bdff18434b6f1c":[21,0,1,73,0,0,2],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#a837464e6eeb1759299bdff18434b6f1c":[23,0,1,67,0,0,2],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#a89044d3eb29376393e038c7a617320ab":[21,0,1,73,0,0,0],
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#a89044d3eb29376393e038c7a617320ab":[23,0,1,67,0,0,0]
+"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#a8ece2ef3f5a98250ba4a7c0f27bf7680":[23,0,1,67,0,3]
 };

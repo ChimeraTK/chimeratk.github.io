@@ -142,11 +142,11 @@ var NAVTREE =
     ] ],
     [ "Using push-type inputs with AccessMode::wait_for_new_data", "wait_for_new_data.html", null ],
     [ "XDMA backend", "md_doc_2xdma__backend.html", [
-      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md99", null ],
-      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md100", [
-        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md101", null ],
-        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md102", null ],
-        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md103", null ]
+      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md111", null ],
+      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md112", [
+        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md113", null ],
+        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md114", null ],
+        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md115", null ]
       ] ]
     ] ],
     [ "Change Requests", "change_requests.html", [
@@ -251,6 +251,20 @@ var NAVTREE =
           [ "Alternatives considered", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md80", null ]
         ] ],
         [ "Test plan", "md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html#autotoc_md81", null ]
+      ] ],
+      [ "CR-021: secondaryBufferAddress grammar", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html", [
+        [ "Requirements", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md83", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md84", [
+          [ "JsonAddressSpaceEntry::Address (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md85", null ],
+          [ "JsonAddressSpaceEntry::DoubleBufferingInfo (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md86", null ],
+          [ "JsonAddressSpaceEntry::DoubleBufferingInfo::SecondAddress (removed)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md87", null ],
+          [ "JsonAddressSpaceEntry (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md88", null ],
+          [ "NumericAddressedRegisterInfo::DoubleBufferInfo (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md89", null ],
+          [ "Format documentation (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md90", null ],
+          [ "JSON schema (modified)", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md91", null ]
+        ] ],
+        [ "Alternatives considered", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md92", null ],
+        [ "Test plan", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md93", null ]
       ] ]
     ] ],
     [ "Todo List", "todo.html", null ],
@@ -321,20 +335,20 @@ var NAVTREEINDEX =
 "class_decorator_test_accessor.html#afa6ec86001c413553bdd571d079d0982",
 "dir_b35ccfff742bbee9ac938f970bb4baeb.html",
 "lmap.html#plugins_reference_force_polling_read",
-"namespace_chimera_t_k.html#aefbbe1fd9e4eefc7aa088b1242274ee7a168b97c08a29d6cd39c5aeeb3e6cc842",
-"shared_dummy_helpers_8h.html#a5b3d60e5fcaf56142c47fa3f95408a2e",
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a82af2a6ca8dacbf0b4323c9f0983250e",
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table_1_1_queued_value.html#ace9cf231dc25ad96fe4197366b50f1b8",
-"struct_chimera_t_k_1_1_unified_backend_test_1_1set_force_data_loss_write__proxy__helper.html#ad87ddb8699f13344d4613061db591484",
-"struct_f.html",
-"struct_muxed_nodma.html#ae995532034e115976c1fc5f48fee8e85",
-"struct_reg_constant.html#ad5740f519cd9b5aa5e61af21c33bb81c",
-"struct_regs3_type.html#a0a868e6d036b602f650a14097702c5d3",
-"structcanonical_interrupt4__8b.html",
-"test_generic_muxed_interrupt_distributor_8cpp.html#a2f83e4a3ce1c9e0cee58fc5f8d8befb5",
-"test_map_file_parser_8cpp.html#a7601abaf3ebdbf7019874a1e0139e8b3",
-"test_rebot_connection_timeouts_8cpp.html#abf78619de0cef368f25f0dffd14757c8",
-"test_utilities_8cpp.html#aaf82322cb75d013ed53766245f84bf60"
+"namespace_chimera_t_k.html#ad2a806d36f9db8ff11fa81fa7d3a31d9",
+"q_and_a.html",
+"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290",
+"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aacb7faa6bfd67d69a6d9777d387ce3cd",
+"struct_chimera_t_k_1_1_unified_backend_test_1_1n_values_to_test__proxy__helper.html#aa998e0e8c7d21a1d099d62a6360a7393",
+"struct_dummy_protocol_implementor.html#a8811cfa644621849fb6d5db4864ea6f4",
+"struct_muxed_nodma.html#a1adbbb37c289c6f2a3f07c2a87fbf146",
+"struct_reg_channel_last.html#a46cec91b50788268befcc25fd96e43a5",
+"struct_register_descriptor_base.html#a2400055ed5076b82e62c746f48f9a301",
+"struct_wrong_version_backend_1_1_backend_registerer.html",
+"test_float_raw_data_8cpp_source.html",
+"test_large_bar_8cpp_source.html",
+"test_rebot_backend_creation_8cpp.html#a6b2a3852db8bb19ab6909bac01859985",
+"test_utilities_8cpp.html#a0b512c2fb70d79fcc5aa3d3438306101"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

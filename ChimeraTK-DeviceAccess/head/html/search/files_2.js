@@ -21,8 +21,9 @@ var searchData=
   ['cr_2d018_2dper_2dfield_2djmap_2daddress_2dinheritance_2emd_18',['CR-018-per-field-jmap-address-inheritance.md',['../_c_r-018-per-field-jmap-address-inheritance_8md.html',1,'']]],
   ['cr_2d019_2dinterrupt_2dregisters_2dfrom_2disr_2dbit_2dfields_2emd_19',['CR-019-interrupt-registers-from-isr-bit-fields.md',['../_c_r-019-interrupt-registers-from-isr-bit-fields_8md.html',1,'']]],
   ['cr_2d020_2dregister_2dname_2dinterrupt_2dreferences_2emd_20',['CR-020-register-name-interrupt-references.md',['../_c_r-020-register-name-interrupt-references_8md.html',1,'']]],
-  ['ctrlintf_2ecc_21',['CtrlIntf.cc',['../_ctrl_intf_8cc.html',1,'']]],
-  ['ctrlintf_2eh_22',['CtrlIntf.h',['../_ctrl_intf_8h.html',1,'']]],
-  ['custom_5fbackends_2edox_23',['custom_backends.dox',['../custom__backends_8dox.html',1,'']]],
-  ['custombackend_2ecc_24',['CustomBackend.cc',['../_custom_backend_8cc.html',1,'']]]
+  ['cr_2d021_2dsecondary_2dbuffer_2daddress_2emd_21',['CR-021-secondary-buffer-address.md',['../_c_r-021-secondary-buffer-address_8md.html',1,'']]],
+  ['ctrlintf_2ecc_22',['CtrlIntf.cc',['../_ctrl_intf_8cc.html',1,'']]],
+  ['ctrlintf_2eh_23',['CtrlIntf.h',['../_ctrl_intf_8h.html',1,'']]],
+  ['custom_5fbackends_2edox_24',['custom_backends.dox',['../custom__backends_8dox.html',1,'']]],
+  ['custombackend_2ecc_25',['CustomBackend.cc',['../_custom_backend_8cc.html',1,'']]]
 ];

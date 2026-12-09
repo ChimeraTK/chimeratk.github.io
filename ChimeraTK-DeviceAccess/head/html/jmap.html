@@ -445,17 +445,18 @@ Conditional channels</h3>
 <h2><a class="anchor" id="jmap_double_buffering"></a>
 Double buffering</h2>
 <p>A register that is fed by double-buffered DMA hardware is marked with a <code>doubleBuffering</code> object. It contains: </p><ul>
-<li><code>secondaryBufferAddress</code> - the address of the second (inactive) buffer, with the same members as a regular <code>address</code>. </li>
+<li><code>secondaryBufferAddress</code> - mandatory; the address of the second (inactive) buffer. It gives only an <code>offset</code>, which lies on the same BAR as the register's own <code>address</code>. A <code>type</code> or <code>channel</code> on it is invalid. </li>
 <li><code>enableRegister</code> - path of the register used to enable double buffering. </li>
 <li><code>readBufferRegister</code> - path of the register reporting which buffer is currently active. </li>
 <li><code>index</code> - the index of the buffer pair within the control registers.</li>
 </ul>
+<p>An entry may only give <code>doubleBuffering</code> when it is a register with a resolved address: an entry that is not a register (e.g. a module), or a void-typed register, is rejected.</p>
 <p>In addition to the main register, two read-only registers named <code>NAME/BUF0</code> and <code>NAME/BUF1</code> are created for the two buffers. Example: </p><pre class="fragment">"addressSpace": {
   "CTRL": {
     "triggeredByInterrupt": [3, 0, 1],
     "address": { "type": "DMA", "offset": "0x40000" },
     "doubleBuffering": {
-      "secondaryBufferAddress": { "type": "DMA", "offset": "0x40200" },
+      "secondaryBufferAddress": { "offset": "0x40200" },
       "enableRegister": "DAQ.DOUBLE_BUF.ENA",
       "readBufferRegister": "DAQ.DOUBLE_BUF.INACTIVE_BUF_ID",
       "index": 0
