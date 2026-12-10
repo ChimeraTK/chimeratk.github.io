@@ -718,96 +718,99 @@ $(document).ready(function(){initNavTree('_motor_controler_impl_8cc_source.html'
 <div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    <span class="keyword">auto</span> currentScale =</div>
 <div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>        std::clamp(requestedCurrentScale, iMaxTMC260C_MIN_CURRENT_SCALE_VALUE, hardLimitForCurrentScale);</div>
 <div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span> </div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    <span class="comment">// Make sure that we do not exceed the requested current</span></div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>    <span class="keywordflow">if</span>(currentScale &gt; iMaxTMC260C_MIN_CURRENT_SCALE_VALUE &amp;&amp; convertCurrentScaletoAmps(currentScale) &gt; currentInAmps) {</div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>      --currentScale;</div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    }</div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>    <span class="keywordflow">return</span> currentScale;</div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>  }</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span> </div>
-<div class="foldopen" id="foldopen00536" data-start="{" data-end="}">
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#a48df42c019897beed015c4e3b4693a44">  536</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isMotorMoving() {</div>
-<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
-<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>    <span class="keyword">auto</span> interruptData = readTypedRegister&lt;InterruptData&gt;();</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span> </div>
-<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    <span class="comment">// Check if we got any of the interrupts that tells us that the motor has stopped</span></div>
-<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    <span class="comment">// POS_END -&gt; Target position was reached</span></div>
-<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>    <span class="comment">// STOP -&gt; Reference switch stopped motor</span></div>
-<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>    <span class="keywordflow">if</span>(interruptData.getINT_POS_END() || interruptData.getINT_STOP()) {</div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
-<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
-<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>    }</div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>    <span class="keywordtype">int</span> currentPos = readPositionRegisterAndConvert();</div>
-<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span> </div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    <span class="comment">// There was no interrupt, compare positions</span></div>
-<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>    <span class="keywordflow">if</span>(_localTargetPosition == currentPos) {</div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>    }</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span> </div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>    <span class="comment">// The positions did not match. Check if we ran into one of the reference switches, without triggering INT_STOP()</span></div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>    <span class="keyword">auto</span> referenceSwitchData = retrieveReferenceSwitchStatus();</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    <span class="comment">// ignore negative switch for rotary motors.</span></div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    <span class="keywordflow">if</span>((referenceSwitchData.getNegativeSwitchEnabled() &amp;&amp; referenceSwitchData.getNegativeSwitchActive() &amp;&amp;</div>
-<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>           _localTargetPosition &lt;= currentPos) ||</div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>        (referenceSwitchData.getPositiveSwitchEnabled() &amp;&amp; referenceSwitchData.getPositiveSwitchActive() &amp;&amp;</div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>            _localTargetPosition &gt;= currentPos)) {</div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>    }</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span> </div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>  }</div>
-</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    <span class="comment">// Tolerate rounding errors: only step down if the current exceeds the</span></div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>    <span class="comment">// target by 1% or more.</span></div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> allowedCurrentOvershoot = 1.01;</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    <span class="keywordflow">if</span>(currentScale &gt; iMaxTMC260C_MIN_CURRENT_SCALE_VALUE &amp;&amp;</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>        convertCurrentScaletoAmps(currentScale) &gt; allowedCurrentOvershoot * currentInAmps) {</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>      --currentScale;</div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>    }</div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>    <span class="keywordflow">return</span> currentScale;</div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>  }</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span> </div>
+<div class="foldopen" id="foldopen00539" data-start="{" data-end="}">
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#a48df42c019897beed015c4e3b4693a44">  539</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isMotorMoving() {</div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    <span class="keyword">auto</span> interruptData = readTypedRegister&lt;InterruptData&gt;();</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span> </div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>    <span class="comment">// Check if we got any of the interrupts that tells us that the motor has stopped</span></div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    <span class="comment">// POS_END -&gt; Target position was reached</span></div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>    <span class="comment">// STOP -&gt; Reference switch stopped motor</span></div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>    <span class="keywordflow">if</span>(interruptData.getINT_POS_END() || interruptData.getINT_STOP()) {</div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    }</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>    <span class="keywordtype">int</span> currentPos = readPositionRegisterAndConvert();</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span> </div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>    <span class="comment">// There was no interrupt, compare positions</span></div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>    <span class="keywordflow">if</span>(_localTargetPosition == currentPos) {</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>    }</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span> </div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    <span class="comment">// The positions did not match. Check if we ran into one of the reference switches, without triggering INT_STOP()</span></div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span>    <span class="keyword">auto</span> referenceSwitchData = retrieveReferenceSwitchStatus();</div>
+<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>    <span class="comment">// ignore negative switch for rotary motors.</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>    <span class="keywordflow">if</span>((referenceSwitchData.getNegativeSwitchEnabled() &amp;&amp; referenceSwitchData.getNegativeSwitchActive() &amp;&amp;</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>           _localTargetPosition &lt;= currentPos) ||</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>        (referenceSwitchData.getPositiveSwitchEnabled() &amp;&amp; referenceSwitchData.getPositiveSwitchActive() &amp;&amp;</div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>            _localTargetPosition &gt;= currentPos)) {</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>      <a class="code hl_class" href="classmtca4u_1_1_driver_status_data.html">DriverStatusData</a> status(readRegisterAccessor(_status));</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>      <span class="keywordflow">return</span> status.getStandstillIndicator() == 0;</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>    }</div>
 <div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span> </div>
-<div class="foldopen" id="foldopen00569" data-start="{" data-end="}">
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ae7ffc8cafdcad445cfab90f241052b38">  569</a></span>  <span class="keywordtype">void</span> MotorControlerImpl::setMotorCurrentEnabled(<span class="keywordtype">bool</span> enable) {</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>    _motorCurrentEnabled = (enable ? 1 : 0);</div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>    _motorCurrentEnabled.write();</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>  }</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>  }</div>
 </div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span> </div>
-<div class="foldopen" id="foldopen00575" data-start="{" data-end="}">
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ace8349c2c7c13b040db23d73dfd29cce">  575</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isMotorCurrentEnabled() {</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    <span class="keywordflow">return</span> readRegisterAccessor(_motorCurrentEnabled);</div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>  }</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span> </div>
+<div class="foldopen" id="foldopen00572" data-start="{" data-end="}">
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ae7ffc8cafdcad445cfab90f241052b38">  572</a></span>  <span class="keywordtype">void</span> MotorControlerImpl::setMotorCurrentEnabled(<span class="keywordtype">bool</span> enable) {</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    _motorCurrentEnabled = (enable ? 1 : 0);</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>    _motorCurrentEnabled.write();</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>  }</div>
 </div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span> </div>
-<div class="foldopen" id="foldopen00580" data-start="{" data-end="}">
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#a66977d39ca90eeb8607cd7a473a23239">  580</a></span>  <span class="keywordtype">void</span> MotorControlerImpl::setEndSwitchPowerEnabled(<span class="keywordtype">bool</span> enable) {</div>
-<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    <span class="keywordflow">if</span>(!_endSwitchPowerIndicator.isInitialised()) {</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>      <span class="keywordflow">return</span>; <span class="comment">// Meaning we are on an old firmware that does not support this</span></div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>              <span class="comment">// register. Do nothing</span></div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>    }</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>    _endSwitchPowerIndicator = (enable ? 3 : 0);</div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>    _endSwitchPowerIndicator.write();</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>  }</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span> </div>
+<div class="foldopen" id="foldopen00578" data-start="{" data-end="}">
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ace8349c2c7c13b040db23d73dfd29cce">  578</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isMotorCurrentEnabled() {</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    <span class="keywordflow">return</span> readRegisterAccessor(_motorCurrentEnabled);</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>  }</div>
 </div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span> </div>
-<div class="foldopen" id="foldopen00590" data-start="{" data-end="}">
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ae004fccebdb6e7fbd40dca9c40acb98d">  590</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isEndSwitchPowerEnabled() {</div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>    <span class="keywordflow">if</span>(!_endSwitchPowerIndicator.isInitialised()) {</div>
-<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>; <span class="comment">// taking a convenient default to make logic easier in</span></div>
-<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>      <span class="comment">// StepperMotor getEnabled . With the old firmware status of the end</span></div>
-<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>      <span class="comment">// switches is a don&#39;t care condition anyway</span></div>
-<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>    }</div>
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>    <span class="keywordflow">return</span> readRegisterAccessor(_endSwitchPowerIndicator);</div>
-<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>  }</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span> </div>
+<div class="foldopen" id="foldopen00583" data-start="{" data-end="}">
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#a66977d39ca90eeb8607cd7a473a23239">  583</a></span>  <span class="keywordtype">void</span> MotorControlerImpl::setEndSwitchPowerEnabled(<span class="keywordtype">bool</span> enable) {</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>    <span class="keywordflow">if</span>(!_endSwitchPowerIndicator.isInitialised()) {</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>      <span class="keywordflow">return</span>; <span class="comment">// Meaning we are on an old firmware that does not support this</span></div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>              <span class="comment">// register. Do nothing</span></div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>    }</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>    _endSwitchPowerIndicator = (enable ? 3 : 0);</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>    _endSwitchPowerIndicator.write();</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>  }</div>
 </div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span> </div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>  <span class="keywordtype">void</span> MotorControlerImpl::setCurrentScale(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> currentScale) {</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>    <span class="keyword">auto</span> stallGuardData = _controlerConfig.stallGuardControlData;</div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>    stallGuardData.setCurrentScale(currentScale);</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>    <span class="comment">// mutex is acquired in setStallGuardControlData</span></div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>    setStallGuardControlData(stallGuardData);</div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>    _usrSetCurrentScale = currentScale;</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>  }</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span> </div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>} <span class="comment">// namespace mtca4u</span></div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span> </div>
+<div class="foldopen" id="foldopen00593" data-start="{" data-end="}">
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno"><a class="line" href="classmtca4u_1_1_motor_controler_impl.html#ae004fccebdb6e7fbd40dca9c40acb98d">  593</a></span>  <span class="keywordtype">bool</span> MotorControlerImpl::isEndSwitchPowerEnabled() {</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>    <a class="code hl_typedef" href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a> guard(_mutex);</div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>    <span class="keywordflow">if</span>(!_endSwitchPowerIndicator.isInitialised()) {</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>; <span class="comment">// taking a convenient default to make logic easier in</span></div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>      <span class="comment">// StepperMotor getEnabled . With the old firmware status of the end</span></div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>      <span class="comment">// switches is a don&#39;t care condition anyway</span></div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>    }</div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>    <span class="keywordflow">return</span> readRegisterAccessor(_endSwitchPowerIndicator);</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>  }</div>
+</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span> </div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>  <span class="keywordtype">void</span> MotorControlerImpl::setCurrentScale(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> currentScale) {</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>    <span class="keyword">auto</span> stallGuardData = _controlerConfig.stallGuardControlData;</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>    stallGuardData.setCurrentScale(currentScale);</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>    <span class="comment">// mutex is acquired in setStallGuardControlData</span></div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>    setStallGuardControlData(stallGuardData);</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>    _usrSetCurrentScale = currentScale;</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>  }</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>} <span class="comment">// namespace mtca4u</span></div>
 <div class="ttc" id="a_d_f_m_c___m_d22_constants_8h_html"><div class="ttname"><a href="_d_f_m_c___m_d22_constants_8h.html">DFMC_MD22Constants.h</a></div></div>
 <div class="ttc" id="a_motor_controler_impl_8cc_html_a35ba3251eeb5d4705554f998d2d45f01"><div class="ttname"><a href="_motor_controler_impl_8cc.html#a35ba3251eeb5d4705554f998d2d45f01">lock_guard</a></div><div class="ttdeci">std::lock_guard&lt; std::mutex &gt; lock_guard</div><div class="ttdef"><b>Definition</b> <a href="_motor_controler_impl_8cc_source.html#l00068">MotorControlerImpl.cc:68</a></div></div>
 <div class="ttc" id="a_motor_controler_impl_8cc_html_a70bbb209f862401059d09e2e56e4c6c7"><div class="ttname"><a href="_motor_controler_impl_8cc.html#a70bbb209f862401059d09e2e56e4c6c7">DEFINE_SET_GET_TYPED_DRIVER_DATA</a></div><div class="ttdeci">#define DEFINE_SET_GET_TYPED_DRIVER_DATA(NAME, LOCAL_DATA_INSTANCE)</div><div class="ttdef"><b>Definition</b> <a href="_motor_controler_impl_8cc_source.html#l00058">MotorControlerImpl.cc:58</a></div></div>
