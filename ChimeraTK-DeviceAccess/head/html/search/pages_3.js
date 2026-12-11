@@ -11,9 +11,10 @@ var searchData=
   ['addressed_20registers_20without_20a_20map_20file_8',['Accessing numeric-addressed registers without a map file',['../numeric_addresses.html',1,'']]],
   ['addresses_9',['CR-018: per-field inheritance of JMAP addresses',['../md_doc_2change-requests_2_c_r-018-per-field-jmap-address-inheritance.html',1,'change_requests']]],
   ['and_20answers_10',['Questions and Answers',['../q_and_a.html',1,'']]],
-  ['and_20creating_20custom_20backends_11',['Using and creating custom backends',['../custom_backends.html',1,'']]],
-  ['and_20recovery_12',['Exceptions and recovery',['../exceptions.html',1,'']]],
-  ['answers_13',['Questions and Answers',['../q_and_a.html',1,'']]],
-  ['applications_20using_20the_20dummybackends_14',['Testing applications using the DummyBackends',['../testing_with_dummy_backends.html',1,'']]],
-  ['asyncndregisteraccessor_15',['Design: AsyncNDRegisterAccessor',['../design__async_n_d_register_accessor__numeric_addressed.html',1,'']]]
+  ['and_20channel_20words_11',['CR-022: representation widths and channel words',['../md_doc_2change-requests_2_c_r-022-representation-widths.html',1,'change_requests']]],
+  ['and_20creating_20custom_20backends_12',['Using and creating custom backends',['../custom_backends.html',1,'']]],
+  ['and_20recovery_13',['Exceptions and recovery',['../exceptions.html',1,'']]],
+  ['answers_14',['Questions and Answers',['../q_and_a.html',1,'']]],
+  ['applications_20using_20the_20dummybackends_15',['Testing applications using the DummyBackends',['../testing_with_dummy_backends.html',1,'']]],
+  ['asyncndregisteraccessor_16',['Design: AsyncNDRegisterAccessor',['../design__async_n_d_register_accessor__numeric_addressed.html',1,'']]]
 ];

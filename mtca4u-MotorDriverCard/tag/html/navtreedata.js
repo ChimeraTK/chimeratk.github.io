@@ -74,18 +74,18 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_basic_stepper_motor_8cc.html",
-"_stepper_motor_util_8h.html#ae876126ee00cc4edba085b4f8f56b444",
-"class_chimera_t_k_1_1_motor_driver_1_1_basic_stepper_motor.html#ae382d84d069376ba84b2841d3b0f66f3",
-"class_chimera_t_k_1_1_motor_driver_1_1_stepper_motor.html#a1d37d22a28d3febd8c52edd56b67fe29",
-"class_derived_state_machine.html#ab39e5d98c99784392e4712b9f5e01047",
-"classmtca4u_1_1_dividers_and_micro_step_resolution_data.html",
-"classmtca4u_1_1_motor_controler_dummy.html#a303df7a0ef508819b11ae53f23ae9118",
-"classmtca4u_1_1_motor_controler_impl.html#ae004fccebdb6e7fbd40dca9c40acb98d",
-"classmtca4u_1_1_motor_driver_card_impl.html#ab30bfdfdda04bb5d245377afd6a60d8b",
-"classmtca4u_1_1_t_m_c429_status_word.html",
-"namespacemtca4u.html#a6fcf5526913157048e2f7d9b2b36375b",
-"structmtca4u_1_1_motor_driver_card_config.html#ae670c54ca1f511f33a3c7e25ba3e63f1",
-"test_t_m_c429_words_8cpp.html#a5d66334f1f88a2e4456e5023952b41d2"
+"_stepper_motor_util_8h.html#ad379106caa37d053c109a027f5857e6a",
+"class_chimera_t_k_1_1_motor_driver_1_1_basic_stepper_motor.html#ae9173e912046ef7143fd10b6dc505201",
+"class_chimera_t_k_1_1_motor_driver_1_1_stepper_motor.html#a5da5aa7d0036f9c14e76fc9101297c91",
+"class_multi_variable_word_test.html#a42ddc68829141bb3a4455e8d3c230a51",
+"classmtca4u_1_1_driver_control_data.html#ab69b6ad926786a477304b023375b0827",
+"classmtca4u_1_1_motor_controler_dummy.html#a64ea33c00dd6fbdbe0e132ace691ef8f",
+"classmtca4u_1_1_motor_controler_impl.html#ae57fd670197ec6eb2d7a439ca7513f91",
+"classmtca4u_1_1_motor_driver_card_impl.html#ad7659eb3e28ce407975f26ca55c4d00f",
+"classmtca4u_1_1_t_m_c429_status_word.html#a62b0deb92f245dc809107fcd0ebecd1b",
+"namespacemtca4u.html#a8db63c42b8f4960bc4d33efa8f976837",
+"test_calculate_parameters_8cpp.html#a2b6bb37f4eeecbfcc0c8819f40405c7c",
+"test_t_m_c429_words_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

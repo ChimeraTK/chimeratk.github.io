@@ -166,12 +166,12 @@ Number of elements and bytes per element</h2>
 Representation</h2>
 <p>The <code>representation</code> object describes how the raw data is interpreted by the application layer. The following members and values are supported: </p><ul>
 <li><code>type</code> - one of <code>"fixedPoint"</code> (the default), <code>"IEEE754"</code> (single or double precision floating point, see below), <code>"string"</code> (an ASCII string) or <code>"void"</code> (used for pure interrupt sources, see <a class="el" href="jmap.html#jmap_interrupts">Interrupts</a>). </li>
-<li><code>width</code> - the width of the value in bits. For <code>fixedPoint</code> it may be smaller than the element size, in which case the remaining bits are ignored. Default: <code>32</code> </li>
+<li><code>width</code> - the width of the value in bits. For <code>fixedPoint</code> it may be smaller than the element size, in which case the remaining bits are ignored. Default: the width of the element, in bits </li>
 <li><code>fractionalBits</code> - the number of fractional bits of a <code>fixedPoint</code> value; may be negative to describe integer values with a scaling factor. Must be 0 unless type is <code>fixedPoint</code>. Default: <code>0</code> </li>
 <li><code>isSigned</code> - whether the value is interpreted as signed. Must be <code>true</code> for IEEE754 types. Default: <code>false</code> </li>
 <li><code>bitShift</code> - the bit offset of the value within the element. Default: <code>0</code> </li>
 </ul>
-<p>If the entire representation is omitted, it defaults to a 32-bit unsigned integer.</p>
+<p>If the entire representation is omitted, it defaults to an unsigned integer with the width of the element. A <code>"string"</code> representation always has a width of <code>8</code>, since a character is one byte, whatever the element size; an own <code>width</code> other than <code>8</code> on it is rejected.</p>
 <p>A single-precision floating point register: </p><pre class="fragment">"addressSpace": {
   "ExampleRegister": {
     "address": { "channel": 0, "offset": 32 },
@@ -361,7 +361,7 @@ Interrupts derived from the ISR bit fields of an INTC controller</h2>
   }
 }
 </pre><p> With the handler entry above ("3": { "INTC": { "path": "MY_INTC", ... } }), the child <code>MY_INTC/ISR/CHANNEL_3_IRQ</code> becomes the interrupt <code>3</code>:3.</p>
-<p>The <code>ISR</code> register must be a scalar register: one element, one channel and no <code>channels</code> dictionary. It must not be double-buffered, and deeper levels below <code>ISR</code> are not allowed. Every child of <code>ISR</code> must be a qualifying 1-bit bit field at the same bar and address as <code>ISR</code>, and two children must not cover the same bit position. A child must not declare its own <code>triggeredByInterrupt:</code> an <code>ISR</code> child is derived, so a declared interrupt is redundant. An <code>ISR</code> without any child is allowed and changes nothing; an <code>INTC</code> handler whose <code>P/ISR</code> does not exist is an error while parsing the map file. All of these conditions are validated while parsing the map file.</p>
+<p>The <code>ISR</code> register must be a scalar register: one element and one channel starting at bit 0. The channel may declare fewer bits than its element holds, e.g. <code>"representation"</code>: { "width": 4 } on a 1-byte register. A single-channel <code>channels</code> dictionary passes this shape as well, but its channel slice must then qualify as an <code>ISR</code> child, so the map is rejected unless that slice is a 1-bit bit field of the <code>ISR</code> word. The <code>ISR</code> register must not be double-buffered, and deeper levels below <code>ISR</code> are not allowed. Every child of <code>ISR</code> must be a qualifying 1-bit bit field at the same bar and address as <code>ISR</code>, and two children must not cover the same bit position. A child must not declare its own <code>triggeredByInterrupt:</code> an <code>ISR</code> child is derived, so a declared interrupt is redundant. An <code>ISR</code> without any child is allowed and changes nothing; an <code>INTC</code> handler whose <code>P/ISR</code> does not exist is an error while parsing the map file. All of these conditions are validated while parsing the map file.</p>
 <h2><a class="anchor" id="jmap_2d"></a>
 2D multiplexed registers</h2>
 <p>A register holding several channels of time-multiplexed samples is declared by giving a flat <code>channels</code> entry together with <code>numberOfElements</code> and <code>pitch</code>. Such a register must give its own <code>address</code>; a map that omits it is rejected: </p><ul>

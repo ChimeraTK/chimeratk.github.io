@@ -12,5 +12,6 @@ var searchData=
   ['interrupt_20driven_20reads_20on_20double_20buffered_20registers_20verification_9',['CR-001: Interrupt-driven reads on double-buffered registers (verification)',['../md_doc_2change-requests_2_c_r-001-interrupts-with-double-buffering.html',1,'change_requests']]],
   ['interrupt_20handler_20entries_20in_20the_20jmap_20file_10',['CR-012: Backend-specific interrupt handler entries in the JMAP file',['../md_doc_2change-requests_2_c_r-012-backend-specific-interrupt-handler-entries.html',1,'change_requests']]],
   ['interrupt_20registers_20from_20intc_20isr_20bit_20fields_11',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
-  ['isr_20bit_20fields_12',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]]
+  ['isr_20bit_20fields_12',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
+  ['isr_20register_13',['CR-023: Sub-word channel width on the ISR register',['../md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html',1,'change_requests']]]
 ];

@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="ChimeraTK_Logo_whitebg.png"/></td>
   <td id="projectalign">
-   <div id="projectname">mtca4u-MotorDriverCard<span id="projectnumber">&#160;01.17.00</span>
+   <div id="projectname">mtca4u-MotorDriverCard<span id="projectnumber">&#160;02.00.01</span>
    </div>
   </td>
  </tr>
@@ -159,7 +159,7 @@ $(document).ready(function(){initNavTree('test_calculate_parameters_8cpp_source.
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#af4e50a3476335133f125b67b1a2dcbed">pMul</a> == 174);</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#a63907f12008651fbf7beb012fe67e8d4">controllerMicroStepValue</a> == 4);</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#ab8c583a26bd7c52211b8b0e65b620518">driverMicroStepValue</a> == 4);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#a0516e47e0b9190584d7d0603bff7ed80">currentScale</a> == 3);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#a0516e47e0b9190584d7d0603bff7ed80">currentScale</a> == 5);</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
 </div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
@@ -239,7 +239,7 @@ $(document).ready(function(){initNavTree('test_calculate_parameters_8cpp_source.
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#aeea55bb1e377d88daa57bab160818bdd">warnings</a>.size() == 0);</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  <span class="comment">// slighly below the current scale already is 30</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  physicalParameters.<a class="code hl_variable" href="class_parameters_calculator_1_1_physical_parameters.html#a367659c04a9354e07fd4df39b022d6b8">iMax</a> = 1.79;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  physicalParameters.<a class="code hl_variable" href="class_parameters_calculator_1_1_physical_parameters.html#a367659c04a9354e07fd4df39b022d6b8">iMax</a> = 1.09;</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  chipParameters = <a class="code hl_function" href="class_parameters_calculator.html#a9c86d4cbd13fa20d66d83edeabb4b1c3">ParametersCalculator::calculateParameters</a>(physicalParameters);</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#a0516e47e0b9190584d7d0603bff7ed80">currentScale</a> == 30);</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>  BOOST_CHECK(chipParameters.<a class="code hl_variable" href="struct_parameters_calculator_1_1_chip_parameters.html#aeea55bb1e377d88daa57bab160818bdd">warnings</a>.size() == 0);</div>

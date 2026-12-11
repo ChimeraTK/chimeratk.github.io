@@ -15,5 +15,7 @@ var searchData=
   ['019_3a_20implicit_20interrupt_20registers_20from_20intc_20isr_20bit_20fields_12',['CR-019: Implicit interrupt registers from INTC ISR bit fields',['../md_doc_2change-requests_2_c_r-019-interrupt-registers-from-isr-bit-fields.html',1,'change_requests']]],
   ['020_3a_20register_20name_20references_20in_20triggeredbyinterrupt_13',['CR-020: Register-name references in triggeredByInterrupt',['../md_doc_2change-requests_2_c_r-020-register-name-interrupt-references.html',1,'change_requests']]],
   ['021_3a_20secondarybufferaddress_20grammar_14',['CR-021: secondaryBufferAddress grammar',['../md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html',1,'change_requests']]],
-  ['0wip_15',['Technical specification: Mapping of DataConsistencyKeys to VersionNumbers V0.0WIP',['../spec__data_consistency_key_mapping.html',1,'']]]
+  ['022_3a_20representation_20widths_20and_20channel_20words_15',['CR-022: representation widths and channel words',['../md_doc_2change-requests_2_c_r-022-representation-widths.html',1,'change_requests']]],
+  ['023_3a_20sub_20word_20channel_20width_20on_20the_20isr_20register_16',['CR-023: Sub-word channel width on the ISR register',['../md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html',1,'change_requests']]],
+  ['0wip_17',['Technical specification: Mapping of DataConsistencyKeys to VersionNumbers V0.0WIP',['../spec__data_consistency_key_mapping.html',1,'']]]
 ];

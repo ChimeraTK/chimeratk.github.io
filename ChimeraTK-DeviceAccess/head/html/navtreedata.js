@@ -142,11 +142,11 @@ var NAVTREE =
     ] ],
     [ "Using push-type inputs with AccessMode::wait_for_new_data", "wait_for_new_data.html", null ],
     [ "XDMA backend", "md_doc_2xdma__backend.html", [
-      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md111", null ],
-      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md112", [
-        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md113", null ],
-        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md114", null ],
-        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md115", null ]
+      [ "Prerequisites", "md_doc_2xdma__backend.html#autotoc_md128", null ],
+      [ "Mapping of XDMA driver interfaces", "md_doc_2xdma__backend.html#autotoc_md129", [
+        [ "AXI-Lite Master interface", "md_doc_2xdma__backend.html#autotoc_md130", null ],
+        [ "AXI MM DMA interface", "md_doc_2xdma__backend.html#autotoc_md131", null ],
+        [ "Interrupt lines (events)", "md_doc_2xdma__backend.html#autotoc_md132", null ]
       ] ]
     ] ],
     [ "Change Requests", "change_requests.html", [
@@ -265,6 +265,27 @@ var NAVTREE =
         ] ],
         [ "Alternatives considered", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md92", null ],
         [ "Test plan", "md_doc_2change-requests_2_c_r-021-secondary-buffer-address.html#autotoc_md93", null ]
+      ] ],
+      [ "CR-022: representation widths and channel words", "md_doc_2change-requests_2_c_r-022-representation-widths.html", [
+        [ "Requirements", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md95", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md96", [
+          [ "JsonAddressSpaceEntry::Representation (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md97", null ],
+          [ "JsonAddressSpaceEntry::validate (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md98", null ],
+          [ "JsonAddressSpaceEntry::makeChannelInfo (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md99", null ],
+          [ "Format documentation (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md100", null ],
+          [ "JSON schema (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md101", null ],
+          [ "chimeratk-map-to-jmap (modified)", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md102", null ]
+        ] ],
+        [ "Test plan", "md_doc_2change-requests_2_c_r-022-representation-widths.html#autotoc_md103", null ]
+      ] ],
+      [ "CR-023: Sub-word channel width on the ISR register", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html", [
+        [ "Requirements", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md105", null ],
+        [ "Specifications", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md106", [
+          [ "async::GenericMuxedInterruptDistributor (modified)", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md107", null ],
+          [ "Format documentation (modified)", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md108", null ],
+          [ "Alternatives considered", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md109", null ]
+        ] ],
+        [ "Test plan", "md_doc_2change-requests_2_c_r-023-sub-word-isr-width.html#autotoc_md110", null ]
       ] ]
     ] ],
     [ "Todo List", "todo.html", null ],
@@ -335,20 +356,20 @@ var NAVTREEINDEX =
 "class_decorator_test_accessor.html#afa6ec86001c413553bdd571d079d0982",
 "dir_b35ccfff742bbee9ac938f970bb4baeb.html",
 "lmap.html#plugins_reference_force_polling_read",
-"namespace_chimera_t_k.html#ad2a806d36f9db8ff11fa81fa7d3a31d9",
-"q_and_a.html",
-"struct_chimera_t_k_1_1_dummy_protocol0.html#a1cf44e97a9270ec69968c6f3c4c61290",
-"struct_chimera_t_k_1_1_l_n_m_variable_1_1_value_table.html#aacb7faa6bfd67d69a6d9777d387ce3cd",
-"struct_chimera_t_k_1_1_unified_backend_test_1_1n_values_to_test__proxy__helper.html#aa998e0e8c7d21a1d099d62a6360a7393",
-"struct_dummy_protocol_implementor.html#a8811cfa644621849fb6d5db4864ea6f4",
-"struct_muxed_nodma.html#a1adbbb37c289c6f2a3f07c2a87fbf146",
-"struct_reg_channel_last.html#a46cec91b50788268befcc25fd96e43a5",
-"struct_register_descriptor_base.html#a2400055ed5076b82e62c746f48f9a301",
-"struct_wrong_version_backend_1_1_backend_registerer.html",
-"test_float_raw_data_8cpp_source.html",
-"test_large_bar_8cpp_source.html",
-"test_rebot_backend_creation_8cpp.html#a6b2a3852db8bb19ab6909bac01859985",
-"test_utilities_8cpp.html#a0b512c2fb70d79fcc5aa3d3438306101"
+"namespace_chimera_t_k.html#ab626f75a2569cda2f3b0869d754aee11abdd166af3a63f7be696dd17a218a6ffb",
+"pcieuni__io__compat_8h.html",
+"struct_chimera_t_k_1_1_dummy_backend_1_1_address_range.html",
+"struct_chimera_t_k_1_1_l_n_m_backend_1_1_undecorated_params.html#af339dfb7c8a425dff7a7d949bcc1f9dd",
+"struct_chimera_t_k_1_1_unified_backend_test_1_1_exception_reporting_backend.html#a6009c2a1bd6f0667c503e909c3d59a8a",
+"struct_dummy_for_cleanup_check.html#a7d3c15281246ec70a9977004d4fb02c3",
+"struct_muxed_area2.html#aef0785fa08b034ab77a82bc0bd87c85d",
+"struct_reg_channel3.html#a2deccd8e20556ae067a9ea66ca16524f",
+"struct_reg_word_firmware_with_math___r.html#a4fb589ea22eb1afe9d112e53cd0bd8ef",
+"struct_variable_register_descriptor_base.html#aad5338fa118d3ab730d74ed3e031034a",
+"test_dummy_register_accessor_8cpp.html#a38f38ba495b8a4f934b9d5813da42bde",
+"test_l_map_tag_modifier_8cc.html",
+"test_raw_converter_8cpp.html#ac50a762fe400679331c3ecd823c5293e",
+"test_type_changing_decorator_8cpp.html#ac97cf216f9545c522c7b49940f654dd1"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
