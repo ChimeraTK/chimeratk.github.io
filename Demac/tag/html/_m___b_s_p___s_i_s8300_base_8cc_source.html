@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Demac: /scratch/dragon/sources/Demac/modules/src/M_BSP_SIS8300Base.cc Source File</title>
+<title>Demac: modules/src/M_BSP_SIS8300Base.cc Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="ChimeraTK_Logo_whitebg.png"/></td>
   <td id="projectalign">
-   <div id="projectname">Demac<span id="projectnumber">&#160;00.40.00</span>
+   <div id="projectname">Demac<span id="projectnumber">&#160;00.41.00</span>
    </div>
   </td>
  </tr>
@@ -145,43 +145,42 @@ $(document).ready(function(){initNavTree('_m___b_s_p___s_i_s8300_base_8cc_source
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    uint32_t year = (dateValue &amp; 0x7F);</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">// std::ostringstream stream;</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// stream &lt;&lt; day &lt;&lt;&quot;.&quot;&lt;&lt;month&lt;&lt;&quot;.20&quot;&lt;&lt;year;</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::DETAIL) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                           &lt;&lt; <span class="stringliteral">&quot;Magic value correct. Initialization date: &quot;</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                           &lt;&lt; <a class="code hl_function" href="class_module_name.html#adc3be56095cd901394b58c497771f3b1">buildStr</a>(<span class="keyword">true</span>, day, <span class="stringliteral">&quot;.&quot;</span>, month, <span class="stringliteral">&quot;.20&quot;</span>, year) &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::INFO) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                         &lt;&lt; <span class="stringliteral">&quot;Magic value correct. Initialization date: &quot;</span> &lt;&lt; <a class="code hl_function" href="class_module_name.html#adc3be56095cd901394b58c497771f3b1">buildStr</a>(<span class="keyword">true</span>, day, <span class="stringliteral">&quot;.&quot;</span>, month, <span class="stringliteral">&quot;.20&quot;</span>, year)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                         &lt;&lt; std::endl;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>  }</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::DETAIL) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                           &lt;&lt; <span class="stringliteral">&quot;Magic value NOT correct. Read magic value: &quot;</span> &lt;&lt; readMagic</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                           &lt;&lt; <span class="stringliteral">&quot;, register value: &quot;</span> &lt;&lt; scratchRegisterValue &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::INFO) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                       &lt;&lt; <span class="stringliteral">&quot;Magic value NOT correct. Read magic value: &quot;</span> &lt;&lt; readMagic</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                       &lt;&lt; <span class="stringliteral">&quot;, register value: &quot;</span> &lt;&lt; scratchRegisterValue &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">   58</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">M_BSP_SIS8300Base::setScratchRegisterMagicValue</a>() {</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::DETAIL) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                         &lt;&lt; <span class="stringliteral">&quot;Setting magic value to the scratch register.&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="keyword">auto</span> now = std::chrono::system_clock::now();</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  std::time_t now_c = std::chrono::system_clock::to_time_t(now);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keyword">struct </span>tm* parts = std::localtime(&amp;now_c);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keyword">auto</span> day = parts-&gt;tm_mday;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keyword">auto</span> month = 1 + parts-&gt;tm_mon;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  <span class="keyword">auto</span> year = 1900 + parts-&gt;tm_year;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  uint32_t scratch = ((<a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a25fafcd2359ccf8d13118becfb7d9705">INIT_MAGIC_NUMBER</a> &lt;&lt; 16) &amp; 0xFFFF0000) + ((day &lt;&lt; 11) &amp; 0xF800) + ((month &lt;&lt; 7) &amp; 0x780) +</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      ((year - 2000) &amp; 0x7F);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setCsControlAllowed(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setScratchRegister(scratch);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setCsControlAllowed(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::DETAIL) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                         &lt;&lt; <span class="stringliteral">&quot;Scratch register value: &quot;</span> &lt;&lt; scratch &lt;&lt; <span class="stringliteral">&quot;. Current date is: &quot;</span> &lt;&lt; day &lt;&lt; <span class="stringliteral">&quot;.&quot;</span> &lt;&lt; month &lt;&lt; <span class="stringliteral">&quot;.&quot;</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                         &lt;&lt; year &lt;&lt; <span class="stringliteral">&quot;.&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">   57</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">M_BSP_SIS8300Base::setScratchRegisterMagicValue</a>() {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::DETAIL) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                         &lt;&lt; <span class="stringliteral">&quot;Setting magic value to the scratch register.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keyword">auto</span> now = std::chrono::system_clock::now();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  std::time_t now_c = std::chrono::system_clock::to_time_t(now);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keyword">struct </span>tm* parts = std::localtime(&amp;now_c);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keyword">auto</span> day = parts-&gt;tm_mday;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keyword">auto</span> month = 1 + parts-&gt;tm_mon;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>  <span class="keyword">auto</span> year = 1900 + parts-&gt;tm_year;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  uint32_t scratch = ((<a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a25fafcd2359ccf8d13118becfb7d9705">INIT_MAGIC_NUMBER</a> &lt;&lt; 16) &amp; 0xFFFF0000) + ((day &lt;&lt; 11) &amp; 0xF800) + ((month &lt;&lt; 7) &amp; 0x780) +</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      ((year - 2000) &amp; 0x7F);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setCsControlAllowed(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setScratchRegister(scratch);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">_bspCommon</a>-&gt;setCsControlAllowed(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <a class="code hl_variable" href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">_logger</a>(Loger::INFO) &lt;&lt; __func__ &lt;&lt; <span class="stringliteral">&quot;: &quot;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                       &lt;&lt; <span class="stringliteral">&quot;Scratch register value: &quot;</span> &lt;&lt; scratch &lt;&lt; <span class="stringliteral">&quot;. Current date is: &quot;</span> &lt;&lt; day &lt;&lt; <span class="stringliteral">&quot;.&quot;</span> &lt;&lt; month &lt;&lt; <span class="stringliteral">&quot;.&quot;</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                       &lt;&lt; year &lt;&lt; <span class="stringliteral">&quot;.&quot;</span> &lt;&lt; std::endl;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>}</div>
 </div>
 <div class="ttc" id="a_m___b_s_p___s_i_s8300_base_8h_html"><div class="ttname"><a href="_m___b_s_p___s_i_s8300_base_8h.html">M_BSP_SIS8300Base.h</a></div></div>
 <div class="ttc" id="a_m___e_n_t___bsp_common_8h_html"><div class="ttname"><a href="_m___e_n_t___bsp_common_8h.html">M_ENT_BspCommon.h</a></div></div>
@@ -196,7 +195,7 @@ $(document).ready(function(){initNavTree('_m___b_s_p___s_i_s8300_base_8cc_source
 <div class="ttc" id="aclass_device_module_base_html_a64f4b4cda0dea8a7a9cf5770c8aee996"><div class="ttname"><a href="class_device_module_base.html#a64f4b4cda0dea8a7a9cf5770c8aee996">DeviceModuleBase::init</a></div><div class="ttdeci">virtual void init()</div><div class="ttdef"><b>Definition</b> <a href="_device_module_base_8cc_source.html#l00047">DeviceModuleBase.cc:47</a></div></div>
 <div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a1370ff8f4831b4a0a984ed44505726e1"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a1370ff8f4831b4a0a984ed44505726e1">M_BSP_SIS8300Base::validateScratchRegisterMagicValue</a></div><div class="ttdeci">bool validateScratchRegisterMagicValue()</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8cc_source.html#l00034">M_BSP_SIS8300Base.cc:34</a></div></div>
 <div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a25fafcd2359ccf8d13118becfb7d9705"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a25fafcd2359ccf8d13118becfb7d9705">M_BSP_SIS8300Base::INIT_MAGIC_NUMBER</a></div><div class="ttdeci">static const uint32_t INIT_MAGIC_NUMBER</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8h_source.html#l00042">M_BSP_SIS8300Base.h:42</a></div></div>
-<div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a36e10e88c54f230e9d25f1834ecc94ab"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">M_BSP_SIS8300Base::setScratchRegisterMagicValue</a></div><div class="ttdeci">void setScratchRegisterMagicValue()</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8cc_source.html#l00058">M_BSP_SIS8300Base.cc:58</a></div></div>
+<div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a36e10e88c54f230e9d25f1834ecc94ab"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a36e10e88c54f230e9d25f1834ecc94ab">M_BSP_SIS8300Base::setScratchRegisterMagicValue</a></div><div class="ttdeci">void setScratchRegisterMagicValue()</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8cc_source.html#l00057">M_BSP_SIS8300Base.cc:57</a></div></div>
 <div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a75ebd05864fa257f17862e6668944ac4"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a75ebd05864fa257f17862e6668944ac4">M_BSP_SIS8300Base::_bspCommon</a></div><div class="ttdeci">boost::shared_ptr&lt; M_ENT_BspCommon &gt; _bspCommon</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8h_source.html#l00040">M_BSP_SIS8300Base.h:40</a></div></div>
 <div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a77277f49ac871dd458a0951d790d9f7f"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a77277f49ac871dd458a0951d790d9f7f">M_BSP_SIS8300Base::~M_BSP_SIS8300Base</a></div><div class="ttdeci">~M_BSP_SIS8300Base()</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8cc_source.html#l00032">M_BSP_SIS8300Base.cc:32</a></div></div>
 <div class="ttc" id="aclass_m___b_s_p___s_i_s8300_base_html_a8307c376c22e06b482abf6e2e03de101"><div class="ttname"><a href="class_m___b_s_p___s_i_s8300_base.html#a8307c376c22e06b482abf6e2e03de101">M_BSP_SIS8300Base::_logger</a></div><div class="ttdeci">CsaLoger _logger</div><div class="ttdef"><b>Definition</b> <a href="_m___b_s_p___s_i_s8300_base_8h_source.html#l00046">M_BSP_SIS8300Base.h:46</a></div></div>
@@ -211,7 +210,7 @@ $(document).ready(function(){initNavTree('_m___b_s_p___s_i_s8300_base_8cc_source
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="dir_08d237fc27d4ecd563f71c5d52f2fecc.html">sources</a></li><li class="navelem"><a class="el" href="dir_3aacdc57c5f343d12e329f8720815c6f.html">Demac</a></li><li class="navelem"><a class="el" href="dir_0b6329d256579c69e3e998aa422a0831.html">modules</a></li><li class="navelem"><a class="el" href="dir_faaab75cd0b9ec5750feca67a072e890.html">src</a></li><li class="navelem"><a class="el" href="_m___b_s_p___s_i_s8300_base_8cc.html">M_BSP_SIS8300Base.cc</a></li>
+    <li class="navelem"><a class="el" href="dir_e05d7e2b1ecd646af5bb94391405f3b5.html">modules</a></li><li class="navelem"><a class="el" href="dir_a2f591f5462857ab183b19cf33f76e70.html">src</a></li><li class="navelem"><a class="el" href="_m___b_s_p___s_i_s8300_base_8cc.html">M_BSP_SIS8300Base.cc</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
